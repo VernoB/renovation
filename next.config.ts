@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       },
       { source: "/robots.txt", headers: [{ key: "Content-Security-Policy", value: staticResourceCsp }] },
       { source: "/sitemap.xml", headers: [{ key: "Content-Security-Policy", value: staticResourceCsp }] },
+      { source: "/manifest.webmanifest", headers: [{ key: "Content-Security-Policy", value: staticResourceCsp }] },
     ];
   },
 };

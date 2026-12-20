@@ -15,7 +15,8 @@ export function Hero({ locale }: { locale: Locale }) {
           src={HERO_IMAGE}
           alt={fr ? "Salle de bain de sous-sol rénovée près de Moncton, au Nouveau-Brunswick : douche en coin vitrée, vanité blanche, toilette et plancher carrelé." : "Finished basement bathroom renovation near Moncton, New Brunswick: corner glass shower, white vanity, toilet and tiled floor."}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="(max-width: 1024px) 100vw, 48vw"
           className="object-cover object-[center_42%]"
         />

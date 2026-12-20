@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, CheckCircle2, ImagePlus, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { bookingCities } from "@/config/locations";
 import { services } from "@/config/services";
@@ -43,7 +44,7 @@ export function DetailsStep({ t, addPhotos, previews, removePhoto }: { t: Bookin
     </div>
     <div className="mt-5 grid grid-cols-[1fr_8rem] gap-4"><div><FieldLabel htmlFor="area">{t.area}</FieldLabel><input id="area" type="number" min="0" max="1000000" className="input-base" value={form.area} onChange={(e) => setForm((c) => ({ ...c, area: e.target.value }))} /></div><div><FieldLabel htmlFor="areaUnit">{t.unit}</FieldLabel><select id="areaUnit" className="input-base" value={form.areaUnit} onChange={(e) => setForm((c) => ({ ...c, areaUnit: e.target.value as "sqft" | "sqm" }))}><option value="sqft">{t.sqft}</option><option value="sqm">{t.sqm}</option></select></div></div>
     <fieldset className="mt-8"><legend className="text-sm font-bold">{t.photos}</legend><p className="mt-2 text-xs leading-6 text-ink/65">{t.photoHelp}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{previews.map((preview, i) => <div key={preview} className="relative aspect-square overflow-hidden rounded-xl border border-ink/10 bg-paper"><img src={preview} alt="" className="h-full w-full object-cover" /><button type="button" onClick={() => removePhoto(i)} aria-label={`${t.remove} ${i + 1}`} className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-ink/80 text-white"><X size={17} /></button></div>)}
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{previews.map((preview, i) => <div key={preview} className="relative aspect-square overflow-hidden rounded-xl border border-ink/10 bg-paper"><Image src={preview} alt="" fill unoptimized className="object-cover" /><button type="button" onClick={() => removePhoto(i)} aria-label={`${t.remove} ${i + 1}`} className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-ink/80 text-white"><X size={17} /></button></div>)}
         {form.photos.length < 5 && <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border border-dashed border-ink/25 bg-paper-light p-3 text-center hover:border-copper"><input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} /><span><ImagePlus className="mx-auto h-7 w-7 text-copper" /><span className="mt-2 block text-xs font-bold">{t.addPhotos}</span></span></label>}
       </div>
     </fieldset>

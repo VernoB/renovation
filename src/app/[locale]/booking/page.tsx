@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BookingPage } from "@/components/sections/BookingPage";
 import { resolveLocale, localeStaticParams, type LocaleParams } from "@/lib/locale";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() { return localeStaticParams(); }
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
 export default async function Page({ params, searchParams }: { params: LocaleParams; searchParams: Promise<{ service?: string }> }) {
   const locale = await resolveLocale(params);
   const { service = "" } = await searchParams;
-  return <main id="main-content"><BookingPage locale={locale} initialService={service.slice(0, 60)} /></main>;
+  return <main id="main-content"><JsonLd data={breadcrumbJsonLd([{ name: locale === "fr" ? "Accueil" : "Home", path: `/${locale}` }, { name: locale === "fr" ? "Soumission" : "Estimate", path: `/${locale}/booking` }])} /><BookingPage locale={locale} initialService={service.slice(0, 60)} /></main>;
 }

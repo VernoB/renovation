@@ -3,10 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { cities, getCity } from "@/config/locations";
 import { getService, isCanonicalServiceSlug, serviceSlug, services } from "@/config/services";
 import { resolveLocale } from "@/lib/locale";
-import { pageMetadata, JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { pageMetadata, JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, metadataBase } from "@/lib/seo";
 import { LocalServicePage } from "@/components/sections/LocalServicePage";
 import { localServiceDescription, localServiceFaqs, localServiceTitle } from "@/config/local-content";
-import { siteConfig } from "@/config/site";
 
 export function generateStaticParams() {
   const slugs = [...new Set(services.flatMap((service) => [service.slugs.en, service.slugs.fr]))];
@@ -16,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: raw, city: citySlug, service: serviceParam } = await params;
   const locale = await resolveLocale(Promise.resolve({ locale: raw }));
   const city = getCity(citySlug); const service = getService(serviceParam);
-  if (!city || !service) return { metadataBase: siteConfig.url };
+  if (!city || !service) return { metadataBase };
   return pageMetadata({
     locale,
     localizedPaths: { en: `/locations/${citySlug}/${service.slugs.en}`, fr: `/locations/${citySlug}/${service.slugs.fr}` },

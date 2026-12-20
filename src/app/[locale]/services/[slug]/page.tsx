@@ -2,16 +2,15 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getService, isCanonicalServiceSlug, serviceSlug, serviceStaticParams } from "@/config/services";
 import { resolveLocale } from "@/lib/locale";
-import { pageMetadata, JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { pageMetadata, JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, metadataBase } from "@/lib/seo";
 import { ServiceDetailPage } from "@/components/sections/ServiceDetailPage";
-import { siteConfig } from "@/config/site";
 
 export function generateStaticParams() { return serviceStaticParams(); }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = await resolveLocale(Promise.resolve({ locale: raw }));
   const service = getService(slug);
-  if (!service) return { metadataBase: siteConfig.url };
+  if (!service) return { metadataBase };
   return pageMetadata({
     locale,
     localizedPaths: { en: `/services/${service.slugs.en}`, fr: `/services/${service.slugs.fr}` },
