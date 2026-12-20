@@ -11,7 +11,7 @@ import { servicePath } from "@/lib/paths";
 export function BlogIndexPage({ locale, posts }: { locale: Locale; posts: BlogPost[] }) {
   const fr = locale === "fr";
   return <>
-    <section className="hero-grain architectural-grid bg-ink pb-16 pt-14 text-white sm:pb-24 sm:pt-20"><div className="container-x"><p className="eyebrow mb-6 text-copper">{fr ? "Blogue" : "Blog"}</p><h1 className="display max-w-4xl text-5xl leading-[1.03] sm:text-6xl lg:text-7xl">{fr ? "Des guides pratiques pour planifier les travaux." : "Practical guides for planning the work."}</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-white/70">{fr ? "Conseils pour les propriétaires à Moncton, Dieppe, Riverview, au Nouveau-Brunswick et à Halifax, en Nouvelle-Écosse." : "Homeowner guidance for Moncton, Dieppe, Riverview, New Brunswick and Halifax, Nova Scotia."}</p></div></section>
+    <section className="hero-grain architectural-grid bg-ink pb-16 pt-14 text-white sm:pb-24 sm:pt-20"><div className="container-x"><p className="eyebrow mb-6 text-copper-light">{fr ? "Blogue" : "Blog"}</p><h1 className="display max-w-4xl text-5xl leading-[1.03] sm:text-6xl lg:text-7xl">{fr ? "Des guides pratiques pour planifier les travaux." : "Practical guides for planning the work."}</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-white/70">{fr ? "Conseils pour les propriétaires à Moncton, Dieppe, Riverview, au Nouveau-Brunswick et à Halifax, en Nouvelle-Écosse." : "Homeowner guidance for Moncton, Dieppe, Riverview, New Brunswick and Halifax, Nova Scotia."}</p></div></section>
     <section className="section-y bg-paper-light"><div className="container-x grid gap-6 md:grid-cols-2">{posts.map((post) => <Link key={post.slug} href={localizedPath(locale, `/blog/${post.slug}`)} className="service-card group flex flex-col rounded-2xl border border-ink/10 bg-white p-8"><p className="text-xs font-bold uppercase tracking-widest text-copper-dark">{post.category} · {post.readingTime}</p><h2 className="mt-6 text-2xl font-extrabold leading-tight tracking-tight">{post.title}</h2><p className="mt-4 flex-1 text-sm leading-7 text-ink/70">{post.description}</p><span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-copper-dark">{fr ? "Lire l’article" : "Read article"}<ArrowRight size={16} /></span></Link>)}</div></section>
     <CtaBand locale={locale} />
   </>;
@@ -26,7 +26,7 @@ export function BlogArticlePage({ locale, post }: { locale: Locale; post: BlogPo
   return <>
     <article>
       <header className="hero-grain architectural-grid bg-ink pb-16 pt-14 text-white sm:pb-24 sm:pt-20"><div className="container-x max-w-5xl">
-        <p className="eyebrow mb-6 text-copper">{post.category} · {post.readingTime}</p>
+        <p className="eyebrow mb-6 text-copper-light">{post.category} · {post.readingTime}</p>
         <h1 className="display text-balance text-4xl leading-[1.08] sm:text-6xl">{post.title}</h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{post.description}</p>
         <p className="mt-7 flex items-center gap-2 text-xs text-white/70"><Clock size={14} /><time dateTime={post.date}>{new Date(`${post.date}T12:00:00Z`).toLocaleDateString(fr ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> · Phaneroo Group Inc.</p>

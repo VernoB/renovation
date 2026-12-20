@@ -23,7 +23,7 @@ export function CallButton({ label, className = "", dark = false }: { label: str
 
 export function SectionHeading({ eyebrow, title, body, light = false, align = "left" }: { eyebrow: string; title: string; body?: string; light?: boolean; align?: "left" | "center" }) {
   return <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl`}>
-    <p className={`eyebrow mb-5 ${light ? "text-copper" : "text-copper-dark"}`}>{eyebrow}</p>
+    <p className={`eyebrow mb-5 ${light ? "text-copper-light" : "text-copper-dark"}`}>{eyebrow}</p>
     <h2 className={`display text-balance text-4xl leading-[1.06] sm:text-5xl lg:text-[3.65rem] ${light ? "text-white" : "text-ink"}`}>{title}</h2>
     {body && <p className={`mt-6 max-w-2xl text-base leading-8 sm:text-lg ${align === "center" ? "mx-auto" : ""} ${light ? "text-white/65" : "text-ink/65"}`}>{body}</p>}
   </div>;

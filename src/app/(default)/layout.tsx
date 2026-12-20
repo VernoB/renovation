@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
+import { metadataBase } from "@/lib/seo";
 import { requireNonceRendering } from "@/lib/nonce";
 import "../globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17211f", colorScheme: "light" };
 export const metadata: Metadata = {
-  metadataBase: siteConfig.url,
+  metadataBase,
   title: `${siteConfig.legalName} | Renovation in NB & NS`,
   description: siteConfig.description,
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-icon" },

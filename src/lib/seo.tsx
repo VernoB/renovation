@@ -4,6 +4,8 @@ import { services } from "@/config/services";
 import type { Locale } from "@/types/content";
 import { getNonce } from "./nonce";
 
+export const metadataBase = new URL(siteConfig.url);
+
 export function absoluteUrl(path = "") {
   return new URL(path.replace(/^\//, ""), `${siteConfig.url.replace(/\/$/, "")}/`).toString();
 }
@@ -26,7 +28,7 @@ export function pageMetadata({ locale, title, description, path = "", localizedP
   const canonicalPath = localizedPaths ? (locale === "fr" ? localizedPaths.fr : localizedPaths.en) : path;
   const url = absoluteUrl(`/${locale}${canonicalPath ? `/${canonicalPath.replace(/^\/+/, "")}` : ""}`);
   return {
-    metadataBase: siteConfig.url,
+    metadataBase,
     title, description, alternates: localeAlternates(locale, path, localizedPaths),
     openGraph: {
       type: "website", locale: locale === "fr" ? "fr_CA" : "en_CA", url,

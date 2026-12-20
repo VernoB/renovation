@@ -40,11 +40,11 @@ export function ServicesSection({ locale }: { locale: Locale }) {
 export function LocationsSection({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   return <section className="section-y bg-ink text-white" aria-labelledby="areas-title"><div className="container-x grid gap-14 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
-    <div><p className="eyebrow mb-5 text-copper">{m.areas.eyebrow}</p><h2 id="areas-title" className="display text-4xl leading-[1.06] sm:text-5xl">{m.areas.title}</h2><p className="mt-6 max-w-lg leading-8 text-white/75">{m.areas.body}</p><div className="mt-8"><EstimateButton locale={locale} label={m.common.estimate} /></div></div>
+    <div><p className="eyebrow mb-5 text-copper-light">{m.areas.eyebrow}</p><h2 id="areas-title" className="display text-4xl leading-[1.06] sm:text-5xl">{m.areas.title}</h2><p className="mt-6 max-w-lg leading-8 text-white/75">{m.areas.body}</p><div className="mt-8"><EstimateButton locale={locale} label={m.common.estimate} /></div></div>
     <div className="grid gap-5 sm:grid-cols-2">
       {(["NB", "NS"] as const).map((province) => <div key={province} className="rounded-2xl border border-white/10 bg-white/[.035] p-6 sm:p-8">
         <p className="eyebrow text-white/70">{province === "NB" ? m.areas.nb : m.areas.ns}</p>
-        <div className="mt-6 grid gap-2">{cities.filter((city) => city.province === province).map((city) => <Link key={city.slug} href={localizedPath(locale, `/locations/${city.slug}`)} className="group flex items-center justify-between rounded-xl px-3 py-3 hover:bg-white/10"><span className="font-semibold">{city.name}</span><span className="text-copper">↗</span></Link>)}</div>
+        <div className="mt-6 grid gap-2">{cities.filter((city) => city.province === province).map((city) => <Link key={city.slug} href={localizedPath(locale, `/locations/${city.slug}`)} className="group flex items-center justify-between rounded-xl px-3 py-3 hover:bg-white/10"><span className="font-semibold">{city.name}</span><span className="text-copper-light">↗</span></Link>)}</div>
       </div>)}
     </div>
   </div></section>;

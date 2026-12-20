@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogStaticParams, getBlogPost } from "@/lib/blog";
 import { resolveLocale } from "@/lib/locale";
-import { pageMetadata, JsonLd, breadcrumbJsonLd, faqJsonLd, articleJsonLd } from "@/lib/seo";
-import { siteConfig } from "@/config/site";
+import { pageMetadata, JsonLd, breadcrumbJsonLd, faqJsonLd, articleJsonLd, metadataBase } from "@/lib/seo";
 import { BlogArticlePage } from "@/components/sections/BlogPages";
 import type { Locale } from "@/types/content";
 
@@ -15,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: raw, slug } = await params;
   const locale = await resolveLocale(Promise.resolve({ locale: raw }));
   const post = getBlogPost(locale, slug);
-  if (!post) return { metadataBase: siteConfig.url };
+  if (!post) return { metadataBase };
   const other = locale === "fr" ? getBlogPost("en", slug) ?? getBlogPost("en", post.slug) : getBlogPost("fr", slug) ?? getBlogPost("fr", post.slug);
   const enSlug = locale === "en" ? post.slug : other?.slug ?? post.slug;
   const frSlug = locale === "fr" ? post.slug : other?.slug ?? post.slug;

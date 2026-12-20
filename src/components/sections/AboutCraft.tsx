@@ -17,7 +17,7 @@ export function AboutCraft({ locale }: { locale: Locale }) {
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-sm leading-6 text-white/90">{photo.caption[locale]}</figcaption>
       </figure>
       <div>
-        <p className="eyebrow mb-5 text-copper">{m.gallery.aboutEyebrow}</p>
+        <p className="eyebrow mb-5 text-copper-light">{m.gallery.aboutEyebrow}</p>
         <h2 id="about-title" className="display text-4xl leading-[1.08] sm:text-5xl">{m.gallery.aboutTitle}</h2>
         <p className="mt-6 max-w-xl text-base leading-8 text-white/80">{m.gallery.aboutBody}</p>
         <div className="mt-8"><EstimateButton locale={locale} label={m.hero.primary} /></div>

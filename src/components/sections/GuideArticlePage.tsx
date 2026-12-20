@@ -11,7 +11,7 @@ export function GuideArticlePage({ locale, guide }: { locale: Locale; guide: Gui
   return <>
     <article>
       <header className="hero-grain architectural-grid bg-ink pb-16 pt-14 text-white sm:pb-24 sm:pt-20"><div className="container-x max-w-5xl">
-        <p className="eyebrow mb-6 text-copper">{fr ? "Guide local" : "Local guide"} · {guide.readingMinutes} min</p>
+        <p className="eyebrow mb-6 text-copper-light">{fr ? "Guide local" : "Local guide"} · {guide.readingMinutes} min</p>
         <h1 className="display text-balance text-4xl leading-[1.08] sm:text-6xl">{guide.title[locale]}</h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-white/65">{guide.excerpt[locale]}</p>
         <p className="mt-7 flex items-center gap-2 text-xs text-white/70"><Clock size={14} /><time dateTime={guide.publishedAt}>{new Date(`${guide.publishedAt}T12:00:00Z`).toLocaleDateString(fr ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> · Phaneroo Group Inc.</p>

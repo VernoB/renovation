@@ -6,6 +6,7 @@ import { isLocale } from "@/messages";
 import { localeStaticParams } from "@/lib/locale";
 import { fontVariables } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
+import { metadataBase } from "@/lib/seo";
 import type { Locale } from "@/types/content";
 import { requireNonceRendering } from "@/lib/nonce";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -13,7 +14,7 @@ import "../globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17211f", colorScheme: "light" };
 const baseMetadataConfig: Metadata = {
-  metadataBase: siteConfig.url,
+  metadataBase,
   description: siteConfig.description,
   applicationName: siteConfig.legalName,
   authors: [{ name: siteConfig.legalName }],
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     ...baseMetadataConfig,
-    metadataBase: siteConfig.url,
+    metadataBase,
     title: {
       default: locale === "fr" ? `${siteConfig.legalName} | Rénovation à Moncton et Halifax` : `${siteConfig.legalName} | Renovation in Moncton & Halifax`,
       template: `%s | ${siteConfig.tradeName}`,
