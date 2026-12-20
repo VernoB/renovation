@@ -6,7 +6,7 @@ import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 export function generateStaticParams() { return localeStaticParams(); }
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = await resolveLocale(params);
-    return pageMetadata({ locale, path: "/services", title: locale === "fr" ? "Services de rénovation au N.-B. et en N.-É." : "Renovation Services in NB & NS", description: locale === "fr" ? "Gypse, peinture, planchers, moulures, installation d’armoires de cuisine, rénovation complète de sous-sol et sous-traitance commerciale à Moncton et Halifax." : "Drywall, painting, flooring, trim, kitchen cabinet installation, complete basement renovation and commercial subcontracting in Moncton and Halifax." });
+    return pageMetadata({ locale, path: "/services", title: locale === "fr" ? "Services de rénovation à Moncton et Halifax" : "Renovation Services in Moncton & Halifax", description: locale === "fr" ? "Rénovation complète de sous-sol, pose d’armoires de cuisine, salles de bain, gypse, peinture et finition à Moncton, Dieppe, Riverview et Halifax." : "Complete basement renovation, kitchen cabinet installation, bathrooms, drywall, painting and finishing in Moncton, Dieppe, Riverview and Halifax." });
 }
 export default async function Page({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params);

@@ -17,10 +17,10 @@ export const projects: Project[] = [
       en: "Greater Moncton, New Brunswick",
       fr: "Grand Moncton, Nouveau-Brunswick",
     },
-    service: "renovation-turnovers",
+    service: "bathroom-renovation",
     serviceLabel: {
-      en: "Complete basement renovation",
-      fr: "Rénovation complète de sous-sol",
+      en: "Bathroom renovation",
+      fr: "Rénovation de salle de bain",
     },
     summary: {
       en: "A basement bathroom taken from rough-in plumbing and unfinished drywall to a finished glass shower, vanity and tiled floor.",
@@ -50,10 +50,10 @@ export const projects: Project[] = [
       en: "Greater Moncton, New Brunswick",
       fr: "Grand Moncton, Nouveau-Brunswick",
     },
-    service: "renovation-turnovers",
+    service: "kitchen-cabinet-installation",
     serviceLabel: {
       en: "Kitchen cabinet installation",
-      fr: "Installation d’armoires de cuisine",
+      fr: "Pose d’armoires de cuisine",
     },
     summary: {
       en: "Cabinet, countertop, sink and drywall transformation in a basement suite kitchen under a sloped staircase ceiling. Shown honestly at the countertop and taping stage.",

@@ -9,8 +9,8 @@ export async function generateMetadata({ params }: { params: LocaleParams }): Pr
   const locale = await resolveLocale(params);
   return pageMetadata({
     locale,
-    title: locale === "fr" ? "Rénovation résidentielle et commerciale au N.-B. et en N.-É." : "Residential & Commercial Renovation in NB & NS",
-    description: locale === "fr" ? "Gypse, peinture, planchers, moulures, installation d’armoires de cuisine et rénovation complète de sous-sol à Moncton, Dieppe, Halifax et dans les communautés desservies du N.-B. et de la N.-É. Demandez une soumission." : "Drywall, painting, flooring, trim, kitchen cabinet installation and complete basement renovation in Moncton, Dieppe, Halifax and service communities across NB and NS. Request an estimate.",
+    title: locale === "fr" ? "Rénovation résidentielle à Moncton, Dieppe, Riverview et Halifax" : "Residential Renovation in Moncton, Dieppe, Riverview & Halifax",
+    description: locale === "fr" ? "Rénovation résidentielle, sous-sols complets, armoires de cuisine, salles de bain et gypse à Moncton, Dieppe, Riverview, au Nouveau-Brunswick et à Halifax, en Nouvelle-Écosse. Demandez une soumission gratuite." : "Residential renovation, complete basements, kitchen cabinets, bathroom remodeling and drywall & taping in Moncton, Dieppe, Riverview, New Brunswick and Halifax, Nova Scotia. Request a free estimate.",
   });
 }
 

@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useCallback, useId, useRef, useState } from "react";
 import type { Locale, Project, ProjectPhoto } from "@/types/content";
-import { getMessages } from "@/messages";
+import { getMessages, localizedPath } from "@/messages";
 import { projectPhotos } from "@/config/projects";
+import { trackEvent } from "@/lib/analytics";
 
 export function BeforeAfterSlider({ project, locale }: { project: Project; locale: Locale }) {
   const [position, setPosition] = useState(50);
@@ -37,7 +40,7 @@ export function BeforeAfterSlider({ project, locale }: { project: Project; local
   return <div className="relative">
     <div
       ref={frameRef}
-      className="relative touch-none select-none overflow-hidden rounded-2xl bg-ink"
+      className="relative touch-none select-none overflow-hidden rounded-[1.4rem] bg-ink shadow-[0_24px_60px_rgba(23,33,31,.12)]"
       style={{ aspectRatio }}
       onDragStart={(event) => event.preventDefault()}
       onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); setDragging(true); updateFromClientX(event.clientX); }}
@@ -60,11 +63,11 @@ export function BeforeAfterSlider({ project, locale }: { project: Project; local
 
 function ProjectPhotoCard({ photo, locale, sizes, className = "" }: { photo: ProjectPhoto; locale: Locale; sizes: string; className?: string }) {
   const portrait = photo.height > photo.width;
-  return <figure className={`overflow-hidden rounded-2xl border border-ink/10 bg-white ${className}`}>
+  return <figure className={`overflow-hidden rounded-[1.4rem] border border-ink/10 bg-white ${className}`}>
     <div className="relative overflow-hidden bg-ink" style={{ aspectRatio: portrait ? "3 / 4" : "16 / 9" }}>
       <Image src={photo.src} alt={photo.alt[locale]} fill sizes={sizes} className={`object-cover ${portrait ? "object-[center_42%]" : "object-center"}`} loading="lazy" decoding="async" draggable={false} />
     </div>
-    <figcaption className="p-5">
+    <figcaption className="p-6">
       <p className="font-extrabold tracking-tight">{photo.title[locale]}</p>
       <p className="mt-2 text-sm leading-7 text-ink/70">{photo.caption[locale]}</p>
     </figcaption>
@@ -77,31 +80,39 @@ export function ProjectGallery({ projects, locale }: { projects: Project[]; loca
   const door = projectPhotos.find((photo) => photo.id === "laser-door");
   const sink = projectPhotos.find((photo) => photo.id === "sink-detail");
 
-  return <section className="section-y bg-paper" aria-labelledby="gallery-title">
-    <div className="container-x">
-      <div className="max-w-3xl"><p className="eyebrow mb-5 text-copper-dark">{m.gallery.eyebrow}</p><h2 id="gallery-title" className="display text-balance text-4xl leading-[1.06] sm:text-5xl">{m.gallery.title}</h2><p className="mt-6 max-w-2xl leading-8 text-ink/70">{m.gallery.body}</p></div>
-      <div className="mt-12 grid gap-10 lg:grid-cols-2">
-        {projects.map((project) => <article key={project.id}>
-          <BeforeAfterSlider project={project} locale={locale} />
-          <div className="mt-5">
-            <span className="inline-flex rounded-full border border-ink/10 px-3 py-1 text-[.62rem] font-bold uppercase tracking-wider text-ink/65">{project.serviceLabel[locale]}</span>
-            <h3 className="mt-3 font-extrabold tracking-tight">{project.title[locale]}</h3>
-            <p className="mt-1 text-sm text-ink/65">{project.location[locale]}</p>
-            <p className="mt-3 text-sm leading-7 text-ink/70">{project.summary[locale]}</p>
-          </div>
-        </article>)}
+  return <>
+    <section id="gallery" className="section-y bg-paper" aria-labelledby="gallery-title">
+      <div className="container-x">
+        <div className="max-w-3xl"><p className="eyebrow mb-5 text-copper-dark">{m.gallery.eyebrow}</p><h2 id="gallery-title" className="display text-balance text-4xl leading-[1.06] sm:text-5xl">{m.gallery.title}</h2><p className="mt-6 max-w-2xl leading-8 text-ink/70">{m.gallery.body}</p></div>
+        <div className="mt-14 grid gap-14">
+          {projects.map((project, index) => <article key={project.id} className={`grid items-center gap-8 lg:grid-cols-2 ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
+            <BeforeAfterSlider project={project} locale={locale} />
+            <div>
+              <span className="inline-flex rounded-full border border-ink/10 bg-white px-3 py-1 text-[.62rem] font-bold uppercase tracking-wider text-ink/70">{project.serviceLabel[locale]}</span>
+              <h3 className="display mt-4 text-3xl leading-tight sm:text-4xl">{project.title[locale]}</h3>
+              <p className="mt-2 text-sm font-semibold text-ink/65">{project.location[locale]}</p>
+              <p className="mt-4 text-base leading-8 text-ink/70">{project.summary[locale]}</p>
+              <Link href={localizedPath(locale, `/booking?service=${project.service}`)} onClick={() => trackEvent("cta_estimate_click", { location: "gallery" })} className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-copper px-6 py-3 text-sm font-extrabold text-white">{m.gallery.similar}<ArrowRight size={16} /></Link>
+            </div>
+          </article>)}
+        </div>
       </div>
-      {(craft || door || sink) && <div className="mt-16">
+    </section>
+    {(craft || door || sink) && <section className="section-y bg-paper-light" aria-labelledby="craft-title">
+      <div className="container-x">
         <p className="eyebrow mb-5 text-copper-dark">{m.gallery.craftEyebrow}</p>
-        <h3 className="display max-w-3xl text-3xl leading-tight sm:text-4xl">{m.gallery.craftTitle}</h3>
+        <h2 id="craft-title" className="display max-w-3xl text-4xl leading-tight sm:text-5xl">{m.gallery.craftTitle}</h2>
         <p className="mt-4 max-w-2xl leading-8 text-ink/70">{m.gallery.craftBody}</p>
-        <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
+        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2">
           {craft && <ProjectPhotoCard photo={craft} locale={locale} sizes="(max-width: 768px) 100vw, 50vw" />}
           {door && <ProjectPhotoCard photo={door} locale={locale} sizes="(max-width: 768px) 100vw, 50vw" />}
           {sink && <ProjectPhotoCard photo={sink} locale={locale} sizes="(max-width: 768px) 100vw, 100vw" className="md:col-span-2" />}
         </div>
-      </div>}
-      <p className="mt-10 border-l-2 border-copper pl-5 text-sm leading-7 text-ink/70">{m.gallery.note}</p>
-    </div>
-  </section>;
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+          <p className="max-w-xl border-l-2 border-copper pl-5 text-sm leading-7 text-ink/70">{m.gallery.note}</p>
+          <Link href={localizedPath(locale, "/booking")} onClick={() => trackEvent("cta_estimate_click", { location: "craftsmanship" })} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-white">{m.gallery.similar}<ArrowRight size={16} /></Link>
+        </div>
+      </div>
+    </section>}
+  </>;
 }

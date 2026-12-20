@@ -44,6 +44,8 @@ export function isTrustedOrigin(request: Request): boolean {
   const allowed = new Set<string>([
     "https://phaneroogroup.com",
     "https://www.phaneroogroup.com",
+    "https://phanerooventures.com",
+    "https://www.phanerooventures.com",
   ]);
   try {
     if (configured) allowed.add(new URL(configured).origin);

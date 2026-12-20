@@ -8,18 +8,19 @@ import { fontVariables } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/types/content";
 import { requireNonceRendering } from "@/lib/nonce";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import "../globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17211f", colorScheme: "light" };
 const baseMetadataConfig: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: siteConfig.url,
   description: siteConfig.description,
   applicationName: siteConfig.legalName,
   authors: [{ name: siteConfig.legalName }],
   creator: siteConfig.legalName,
   publisher: siteConfig.legalName,
   formatDetection: { telephone: true, email: true, address: false },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-icon" },
 };
 
 export function generateStaticParams() { return localeStaticParams(); }
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return {
     ...baseMetadataConfig,
+    metadataBase: siteConfig.url,
     title: {
-      default: locale === "fr" ? `${siteConfig.legalName} | Rénovation au N.-B. et en N.-É.` : `${siteConfig.legalName} | Renovation in NB & NS`,
+      default: locale === "fr" ? `${siteConfig.legalName} | Rénovation à Moncton et Halifax` : `${siteConfig.legalName} | Renovation in Moncton & Halifax`,
       template: `%s | ${siteConfig.tradeName}`,
     },
   };
@@ -47,6 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <div className="pt-[5.2rem]">{children}</div>
       <Footer locale={locale as Locale} />
       <MobileActionBar locale={locale as Locale} />
+      <GoogleAnalytics />
     </body>
   </html>;
 }
