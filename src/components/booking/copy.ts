@@ -1,0 +1,35 @@
+import type { Locale, ServiceSlug } from "@/types/content";
+
+export const bookingCopy = {
+  en: {
+    next: "Continue", back: "Back", submit: "Send my request", sending: "Sending securely…",
+    intro: "No obligation. This sends your request to our team; a visit is confirmed only after we follow up.",
+    projectType: "What type of work do you need?", propertyType: "Property type", select: "Select", residential: "Home / residential", commercial: "Commercial", rental: "Rental / turnover", province: "Province", city: "City / community", nb: "New Brunswick", ns: "Nova Scotia",
+    details: "Tell us about the scope", placeholder: "Rooms, damage, current condition, materials, access notes…", area: "Approximate area (optional)", unit: "Unit",
+    photos: "Project photos", photoHelp: "JPEG, PNG or WEBP · up to 5 MB each · maximum 5. Avoid people and personal documents.", addPhotos: "Add photos", remove: "Remove",
+    timing: "How would you like to proceed?", call: "Request an estimate call", visit: "Request a site visit", flexible: "I’m flexible — recommend the next step", date: "Preferred date", time: "Preferred time (Atlantic)", timeNote: "Requested times use Atlantic Time (America/Halifax). Availability is confirmed by email or phone.",
+    contact: "Where should we send the confirmation?", name: "Full name", email: "Email", phone: "Phone", consent: "I agree that Phaneroo Group Inc. may use these details and photos to respond to my request, as described in the privacy policy.", privacy: "Privacy policy",
+    review: "Review your request", project: "Project", timingLabel: "Timing", contactLabel: "Contact", files: "photos attached", reference: "Reference",
+    successTitle: "Your request has been sent.", successBody: "A confirmation has been sent to your email. We will review the scope and follow up to confirm the next step.", sendAnother: "Send another request", callNow: "Call now",
+    errors: { required: "Please complete the required fields. Project details need at least 20 characters.", photos: "Use JPEG, PNG or WEBP images under 5 MB each (5 maximum).", server: "We could not send your request. Please try again or call us.", unavailable: "Online requests are being configured. Please call or email us and we will help right away." },
+  },
+  fr: {
+    next: "Continuer", back: "Retour", submit: "Envoyer ma demande", sending: "Envoi sécurisé…",
+    intro: "Sans obligation. Votre demande est transmise à notre équipe; une visite est confirmée seulement après notre suivi.",
+    projectType: "De quels travaux avez-vous besoin?", propertyType: "Type de propriété", select: "Choisir", residential: "Maison / résidentiel", commercial: "Commercial", rental: "Logement / rotation", province: "Province", city: "Ville / communauté", nb: "Nouveau-Brunswick", ns: "Nouvelle-Écosse",
+    details: "Parlez-nous de la portée", placeholder: "Pièces, dommages, état actuel, matériaux, accès…", area: "Surface approximative (facultatif)", unit: "Unité",
+    photos: "Photos du projet", photoHelp: "JPEG, PNG ou WEBP · 5 Mo max chacune · 5 maximum. Évitez les personnes et documents personnels.", addPhotos: "Ajouter des photos", remove: "Retirer",
+    timing: "Comment souhaitez-vous procéder?", call: "Demander un appel de soumission", visit: "Demander une visite", flexible: "Je suis flexible — recommandez la prochaine étape", date: "Date souhaitée", time: "Heure souhaitée (Atlantique)", timeNote: "Les heures utilisent l’heure de l’Atlantique (America/Halifax). La disponibilité est confirmée par courriel ou téléphone.",
+    contact: "Où envoyer la confirmation?", name: "Nom complet", email: "Courriel", phone: "Téléphone", consent: "J’accepte que Phaneroo Group Inc. utilise ces renseignements et photos pour répondre à ma demande, comme décrit dans la politique de confidentialité.", privacy: "Politique de confidentialité",
+    review: "Vérifiez votre demande", project: "Projet", timingLabel: "Moment", contactLabel: "Coordonnées", files: "photos jointes", reference: "Référence",
+    successTitle: "Votre demande a été envoyée.", successBody: "Une confirmation a été envoyée à votre courriel. Nous examinerons la portée et ferons le suivi pour confirmer la prochaine étape.", sendAnother: "Envoyer une autre demande", callNow: "Appeler",
+    errors: { required: "Veuillez remplir les champs obligatoires. Les détails doivent contenir au moins 20 caractères.", photos: "Utilisez des images JPEG, PNG ou WEBP de moins de 5 Mo chacune (5 maximum).", server: "Nous n’avons pas pu envoyer votre demande. Réessayez ou appelez-nous.", unavailable: "Les demandes en ligne sont en cours de configuration. Appelez-nous ou écrivez-nous et nous vous aiderons rapidement." },
+  },
+} as const;
+export type BookingCopy = (typeof bookingCopy)[Locale];
+export type BookingPayload = {
+  projectType: ServiceSlug; province: "NB" | "NS"; city: string; details: string; area: string;
+  areaUnit: "sqft" | "sqm"; propertyType: string; timingType: string; preferredDate: string;
+  preferredTime: string; name: string; email: string; phone: string; consent: boolean;
+  website: string; turnstileToken: string; locale: Locale;
+};

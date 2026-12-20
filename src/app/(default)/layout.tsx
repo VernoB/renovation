@@ -1,0 +1,18 @@
+import type { Metadata, Viewport } from "next";
+import { fontVariables } from "@/lib/fonts";
+import { siteConfig } from "@/config/site";
+import { requireNonceRendering } from "@/lib/nonce";
+import "../globals.css";
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17211f", colorScheme: "light" };
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: `${siteConfig.legalName} | Renovation in NB & NS`,
+  description: siteConfig.description,
+  robots: { index: false, follow: false },
+};
+
+export default async function DefaultRootLayout({ children }: { children: React.ReactNode }) {
+  await requireNonceRendering();
+  return <html lang="en-CA" className={fontVariables}><body>{children}</body></html>;
+}
