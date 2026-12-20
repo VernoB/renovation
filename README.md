@@ -10,7 +10,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000/en` (English) or `http://localhost:3000/fr` (French).
+Open `http://localhost:3000/` (redirects to `/en` or `/fr`), `http://localhost:3000/en` (English), or `http://localhost:3000/fr` (French).
 
 ## Production checks
 
