@@ -1,14 +1,20 @@
 import { z } from "zod";
 import { services } from "@/config/services";
-import { cities } from "@/config/locations";
+import { bookingCities } from "@/config/locations";
 
 const serviceSlugs = services.map((service) => service.slug) as [string, ...string[]];
+const budgetRanges = ["under-5k", "5-15k", "15-40k", "40k-plus", "unsure"] as const;
+const startWindows = ["asap", "1-month", "1-3-months", "3-plus", "flexible"] as const;
+
 export const bookingSchema = z.object({
   projectType: z.enum(serviceSlugs),
   province: z.enum(["NB", "NS"]),
   city: z.string().trim().min(2).max(80),
+  cityOther: z.string().trim().max(80).optional().default(""),
   propertyType: z.enum(["residential", "commercial", "rental"]),
   details: z.string().trim().min(20).max(4000),
+  budgetRange: z.enum(budgetRanges),
+  startWindow: z.enum(startWindows),
   area: z.union([z.literal(""), z.string().regex(/^\d{1,7}(\.\d{1,2})?$/)]).default(""),
   areaUnit: z.enum(["sqft", "sqm"]),
   timingType: z.enum(["estimate-call", "site-visit", "flexible"]),
@@ -22,8 +28,13 @@ export const bookingSchema = z.object({
   turnstileToken: z.string().max(2048).optional().default(""),
   locale: z.enum(["en", "fr"]),
 }).superRefine((value, context) => {
-  if (!cities.some((city) => city.name === value.city && city.province === value.province)) {
-    context.addIssue({ code: "custom", path: ["city"], message: "City does not match province" });
+  if (value.city === "Other") {
+    if (value.cityOther.trim().length < 2) context.addIssue({ code: "custom", path: ["cityOther"], message: "City name required" });
+  } else {
+    const match = bookingCities.find((city) => city.name === value.city);
+    if (!match || match.province !== value.province) {
+      context.addIssue({ code: "custom", path: ["city"], message: "City does not match province" });
+    }
   }
   if (value.preferredDate) {
     const date = new Date(`${value.preferredDate}T12:00:00Z`);

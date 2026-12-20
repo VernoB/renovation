@@ -19,9 +19,13 @@ export type CspOptions = {
  * injection in nonce mode.
  */
 export function buildCsp({ nonce, isDev = false, reportUri }: CspOptions = {}): string {
+  const ga = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+  const gaScript = ga ? " https://www.googletagmanager.com" : "";
+  const gaConnect = ga ? " https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com" : "";
+  const gaImg = ga ? " https://www.google-analytics.com https://www.googletagmanager.com" : "";
   const scriptSrc = nonce
-    ? `'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com`
-    : "'self' 'unsafe-inline' https://challenges.cloudflare.com";
+    ? `'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com${gaScript}`
+    : `'self' 'unsafe-inline' https://challenges.cloudflare.com${gaScript}`;
   const styleSrc = nonce ? `'self' 'nonce-${nonce}'` : "'self' 'unsafe-inline'";
   const report = reportUri?.trim();
   const securePublicUrl = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? true;
@@ -36,9 +40,9 @@ export function buildCsp({ nonce, isDev = false, reportUri }: CspOptions = {}): 
     "script-src-attr 'none'",
     `style-src ${styleSrc}`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${gaImg}`,
     "font-src 'self' data:",
-    "connect-src 'self' https://challenges.cloudflare.com",
+    `connect-src 'self' https://challenges.cloudflare.com${gaConnect}`,
     "frame-src https://challenges.cloudflare.com",
     "child-src 'none'",
     "worker-src 'self' blob:",
@@ -83,7 +87,7 @@ export function cspReportUri() {
 export function reportingEndpointsHeader() {
   const report = cspReportUri();
   if (!report) return null;
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://phaneroogroup.com";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.phanerooventures.com";
   try {
     return `csp-endpoint="${new URL(report, base).toString()}"`;
   } catch {

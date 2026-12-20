@@ -104,6 +104,14 @@ button, a { touch-action: manipulation; }
 .before-after-range::-moz-range-track { height:4px; background:rgba(255,255,255,.8); border-radius:99px; }
 .before-after-range::-moz-range-thumb { width:44px; height:44px; border-radius:50%; background:#fff; border:2px solid var(--ink); }
 
+.blog-prose h2 { font-family: var(--font-dm-serif), Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; margin-top: 2.4rem; letter-spacing: -.03em; }
+.blog-prose h3 { font-size: 1.25rem; font-weight: 800; margin-top: 1.8rem; }
+.blog-prose p, .blog-prose li { margin-top: 1rem; line-height: 1.85; color: rgba(23, 33, 31, .74); }
+.blog-prose ul, .blog-prose ol { padding-left: 1.2rem; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose a { color: var(--copper-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-enter, .hero-line-enter, .hero-panel-enter { animation: none; }

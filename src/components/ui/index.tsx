@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
-import type { Locale } from "@/types/content";
-import { localizedPath } from "@/messages";
+import { Phone } from "lucide-react";
+import { EstimateButton } from "./EstimateButton";
+
+export { EstimateButton };
 
 export function ButtonLink({ href, children, variant = "primary", className = "", external = false }: { href: string; children: React.ReactNode; variant?: "primary" | "secondary" | "light" | "ghost"; className?: string; external?: boolean }) {
   const variants = {
@@ -13,10 +14,6 @@ export function ButtonLink({ href, children, variant = "primary", className = ""
   const classes = `cta-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors ${variants[variant]} ${className}`;
   if (external) return <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>{children}</a>;
   return <Link href={href} className={classes}>{children}</Link>;
-}
-
-export function EstimateButton({ locale, label, className = "", light = false }: { locale: Locale; label: string; className?: string; light?: boolean }) {
-  return <ButtonLink href={localizedPath(locale, "/booking")} variant={light ? "light" : "primary"} className={className}>{label}<ArrowRight aria-hidden="true" size={17} /></ButtonLink>;
 }
 
 export function CallButton({ label, className = "", dark = false }: { label: string; className?: string; dark?: boolean }) {

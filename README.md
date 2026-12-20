@@ -28,7 +28,9 @@ npm audit
 - Cities and local context: `src/config/locations.ts`
 - Before/after gallery: `src/config/projects.ts`
 - Guides: `src/config/guides.ts`
+- Markdown blog: `content/blog/en/*.md` and `content/blog/fr/*.md`
 - UI translations: `src/messages/en.ts` and `src/messages/fr.ts`
+- Optional GA4: set `NEXT_PUBLIC_GA_MEASUREMENT_ID` to enable `phone_click`, `estimate_form_submit` and `cta_estimate_click`
 
 ## Non-negotiable compliance
 

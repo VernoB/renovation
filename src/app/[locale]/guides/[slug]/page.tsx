@@ -4,13 +4,14 @@ import { guides, getGuide } from "@/config/guides";
 import { resolveLocale } from "@/lib/locale";
 import { pageMetadata, JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { GuideArticlePage } from "@/components/sections/GuideArticlePage";
+import { siteConfig } from "@/config/site";
 
 export function generateStaticParams() { return guides.map((guide) => ({ slug: guide.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = await resolveLocale(Promise.resolve({ locale: raw }));
   const guide = getGuide(slug);
-  if (!guide) return {};
+  if (!guide) return { metadataBase: siteConfig.url };
   return pageMetadata({ locale, path: `/guides/${slug}`, title: guide.title[locale], description: guide.excerpt[locale] });
 }
 export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {

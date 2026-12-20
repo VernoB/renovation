@@ -3,16 +3,18 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, LoaderCircle, Phone, ShieldCheck } from "lucide-react";
-import { services } from "@/config/services";
+import { getService, services } from "@/config/services";
 import type { Locale, ServiceSlug } from "@/types/content";
 import { bookingCopy } from "./copy";
 import { BookingContext, initialForm, type FormState } from "./context";
 import { ProjectStep, DetailsStep, TimingStep, ContactStep } from "./Steps";
+import { trackEvent } from "@/lib/analytics";
 
 export function BookingForm({ locale, initialService = "" }: { locale: Locale; initialService?: string }) {
   const t = bookingCopy[locale];
+  const matched = getService(initialService);
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<FormState>({ ...initialForm, projectType: services.some((s) => s.slug === initialService) ? initialService as ServiceSlug : "" });
+  const [form, setForm] = useState<FormState>({ ...initialForm, projectType: matched ? matched.slug : (services.some((s) => s.slug === initialService) ? initialService as ServiceSlug : "") });
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState("");
@@ -23,8 +25,8 @@ export function BookingForm({ locale, initialService = "" }: { locale: Locale; i
 
   const validate = () => {
     setError("");
-    if (step === 0 && (!form.projectType || !form.province || !form.city || !form.propertyType)) { setError(t.errors.required); return false; }
-    if (step === 1 && (form.details.trim().length < 20 || form.details.length > 4000)) { setError(t.errors.required); return false; }
+    if (step === 0 && (!form.projectType || !form.province || !form.city || !form.propertyType || (form.city === "Other" && form.cityOther.trim().length < 2))) { setError(t.errors.required); return false; }
+    if (step === 1 && (form.details.trim().length < 20 || form.details.length > 4000 || !form.budgetRange || !form.startWindow)) { setError(t.errors.required); return false; }
     if (step === 3 && (form.name.trim().length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email) || form.phone.trim().length < 7 || !form.consent)) { setError(t.errors.required); return false; }
     return true;
   };
@@ -55,7 +57,7 @@ export function BookingForm({ locale, initialService = "" }: { locale: Locale; i
       photos.forEach((photo) => payload.append("photos", photo, photo.name));
       const response = await fetch("/api/booking", { method: "POST", body: payload });
       const result = await response.json() as { ok?: boolean; reference?: string; code?: string };
-      if (response.ok && result.ok && result.reference) setReference(result.reference);
+      if (response.ok && result.ok && result.reference) { trackEvent("estimate_form_submit"); setReference(result.reference); }
       else if (result.code === "EMAIL_NOT_CONFIGURED") setError(t.errors.unavailable);
       else if (result.code === "INVALID_IMAGE" || result.code === "IMAGE_PROCESSING_FAILED") setError(t.errors.photos);
       else setError(t.errors.server);

@@ -28,7 +28,7 @@ export function FaqSection({ locale }: { locale: Locale }) {
 
 export function ServiceLinks({ locale }: { locale: Locale }) {
   const fr = locale === "fr";
-  return <section className="bg-ink py-16 text-white"><div className="container-x"><p className="eyebrow text-center text-white/70">{fr ? "Nos services, près de chez vous" : "Our services, close to home"}</p><div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3">{services.map((service) => <Link key={service.slug} href={localizedPath(locale, `/services/${service.slug}`)} className="group inline-flex items-center gap-2 text-sm text-white/65 hover:text-copper">{service.title[locale]}<ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>)}</div></div></section>;
+  return <section className="bg-ink py-16 text-white"><div className="container-x"><p className="eyebrow text-center text-white/70">{fr ? "Nos services, près de chez vous" : "Our services, close to home"}</p><div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3">{services.map((service) => <Link key={service.slug} href={localizedPath(locale, `/services/${service.slugs[locale]}`)} className="group inline-flex items-center gap-2 text-sm text-white/65 hover:text-copper">{service.title[locale]}<ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></Link>)}</div></div></section>;
 }
 
 export function ProcessSection({ locale }: { locale: Locale }) {

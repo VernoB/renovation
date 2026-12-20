@@ -1,6 +1,9 @@
 export type Locale = "en" | "fr";
 export type Province = "NB" | "NS";
 export type ServiceSlug =
+  | "basement-renovation"
+  | "kitchen-cabinet-installation"
+  | "bathroom-renovation"
   | "drywall"
   | "painting"
   | "flooring"
@@ -17,16 +20,24 @@ export type City = {
   provinceName: LocalizedText;
   regionNote: LocalizedText;
   context: LocalizedText;
+  housingNote: LocalizedText;
+  planningNote: LocalizedText;
 };
 
 export type Service = {
   slug: ServiceSlug;
+  slugs: LocalizedText;
   title: LocalizedText;
   short: LocalizedText;
   description: LocalizedText;
+  seoTitle: LocalizedText;
+  seoDescription: LocalizedText;
   includes: Record<Locale, string[]>;
   keywords: Record<Locale, string[]>;
   faq: { question: LocalizedText; answer: LocalizedText }[];
+  related: ServiceSlug[];
+  photoIds: string[];
+  projectIds: string[];
 };
 
 export type Project = {
@@ -62,4 +73,19 @@ export type Guide = {
   publishedAt: string;
   readingMinutes: number;
   sections: { heading: LocalizedText; paragraphs: LocalizedText[] }[];
+};
+
+export type BlogFaq = { question: string; answer: string };
+
+export type BlogPost = {
+  title: string;
+  description: string;
+  slug: string;
+  date: string;
+  category: string;
+  keywords: string[];
+  readingTime: string;
+  faqs: BlogFaq[];
+  content: string;
+  locale: Locale;
 };

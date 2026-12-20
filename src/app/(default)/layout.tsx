@@ -6,9 +6,10 @@ import "../globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#17211f", colorScheme: "light" };
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: siteConfig.url,
   title: `${siteConfig.legalName} | Renovation in NB & NS`,
   description: siteConfig.description,
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-icon" },
   robots: { index: false, follow: true },
   alternates: { canonical: "/en" },
 };
