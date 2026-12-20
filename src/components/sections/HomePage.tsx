@@ -1,6 +1,6 @@
 import type { Locale } from "@/types/content";
 import { getMessages } from "@/messages";
-import { projects } from "@/config/projects";
+import { getProjectPhoto, publishedProjects } from "@/config/projects";
 import { services } from "@/config/services";
 import { localizedPath } from "@/messages";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import { Hero } from "./Hero";
 import { ServicesSection, LocationsSection, ContractorsBand, CtaBand } from "./HomeSections";
 import { FaqSection, ServiceLinks, ProcessSection, homeFaqs } from "./HomeParts";
 import { ProjectGallery } from "@/components/ui/BeforeAfterSlider";
+import { FeaturedProjectPhoto } from "@/components/ui/ProjectPhoto";
 import { ReviewsSection } from "@/components/reviews/ReviewsSection";
 import { Reveal } from "@/animations/Reveal";
 import { JsonLd, localBusinessJsonLd, faqJsonLd } from "@/lib/seo";
@@ -25,7 +26,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       { icon: ShieldCheck, title: m.trust.certified },
     ].map((item) => <div key={item.title} className="flex items-center gap-3 text-sm font-bold"><item.icon className="h-5 w-5 shrink-0 text-copper" strokeWidth={1.6} />{item.title}</div>)}</div></section>
     <Reveal><ServicesSection locale={locale} /></Reveal>
-    <Reveal><ProjectGallery projects={projects} locale={locale} /></Reveal>
+    <Reveal><ProjectGallery projects={publishedProjects} locale={locale} /></Reveal>
     <Reveal><ProcessSection locale={locale} /></Reveal>
     <ContractorsBand locale={locale} />
     <Reveal><ReviewsSection locale={locale} /></Reveal>
@@ -37,9 +38,22 @@ export function HomePage({ locale }: { locale: Locale }) {
 
 export function ServicesIndexPage({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
+  const cabinetPhoto = getProjectPhoto("cabinet-assembly");
+  const doorPhoto = getProjectPhoto("laser-door");
+  const sinkPhoto = getProjectPhoto("sink-detail");
   return <>
     <section className="hero-grain architectural-grid bg-ink pb-16 pt-14 text-white sm:pb-24 sm:pt-20"><div className="container-x"><p className="eyebrow mb-6 text-copper">{m.services.eyebrow}</p><h1 className="display max-w-4xl text-5xl leading-[1.03] sm:text-6xl lg:text-7xl">{m.services.title}</h1><p className="mt-7 max-w-2xl text-lg leading-8 text-white/65">{m.services.body}</p></div></section>
     <section className="section-y bg-paper-light"><div className="container-x grid gap-5 md:grid-cols-2 lg:grid-cols-3">{services.map((service, i) => <Link key={service.slug} href={localizedPath(locale, `/services/${service.slug}`)} className="service-card group flex min-h-72 flex-col rounded-2xl border border-ink/10 bg-white p-8"><span className="text-xs font-bold tracking-widest text-copper-dark">0{i + 1}</span><h2 className="mt-8 text-2xl font-extrabold tracking-tight">{service.title[locale]}</h2><p className="mt-4 text-sm leading-7 text-ink/70">{service.short[locale]}</p><span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-copper-dark">{m.services.view}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></span></Link>)}</div></section>
+    <section className="section-y bg-paper"><div className="container-x">
+      <p className="eyebrow mb-5 text-copper-dark">{m.gallery.craftEyebrow}</p>
+      <h2 className="display max-w-3xl text-4xl leading-tight sm:text-5xl">{locale === "fr" ? "Armoires de cuisine et rénovation de sous-sol, en photos réelles." : "Kitchen cabinets and basement renovation, in real photos."}</h2>
+      <p className="mt-5 max-w-2xl leading-8 text-ink/70">{m.gallery.craftBody}</p>
+      <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
+        {cabinetPhoto && <FeaturedProjectPhoto photo={cabinetPhoto} locale={locale} sizes="(max-width: 768px) 100vw, 50vw" />}
+        {doorPhoto && <FeaturedProjectPhoto photo={doorPhoto} locale={locale} sizes="(max-width: 768px) 100vw, 50vw" />}
+        {sinkPhoto && <div className="md:col-span-2"><FeaturedProjectPhoto photo={sinkPhoto} locale={locale} sizes="(max-width: 768px) 100vw, 100vw" /></div>}
+      </div>
+    </div></section>
     <CtaBand locale={locale} />
   </>;
 }

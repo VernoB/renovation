@@ -47,7 +47,7 @@ export function localBusinessJsonLd(locale: Locale) {
     availableLanguage: ["English", "French"],
     areaServed: siteConfig.serviceAreas.map((area) => ({ "@type": "City", name: area.name, containedInPlace: { "@type": "AdministrativeArea", name: area.region === "NB" ? "New Brunswick" : "Nova Scotia" } })),
     contactPoint: { "@type": "ContactPoint", name: siteConfig.contact.name, telephone: siteConfig.contact.phoneHref, email: siteConfig.contact.email, contactType: "customer service", availableLanguage: ["en", "fr"] },
-    knowsAbout: ["Drywall", "Interior painting", "Flooring", "Interior trim", "Residential renovation", "Commercial finishing"],
+    knowsAbout: ["Drywall", "Interior painting", "Flooring", "Interior trim", "Kitchen cabinet installation", "Complete basement renovation", "Residential renovation", "Commercial finishing"],
     // Deliberately no aggregateRating, reviews, geo, address or badges without verified data.
   };
 }

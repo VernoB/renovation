@@ -32,7 +32,7 @@ npm audit
 
 ## Non-negotiable compliance
 
-No stock photos presented as completed work, fake reviews, fake ratings, invented numbers, or unverified insurance/WCB badges. Keep `showInsuranceBadge`, `showWcbBadge` and `googlePlaceId` disabled/empty until verified.
+No stock photos presented as completed work, fake reviews, fake ratings, invented numbers, or unverified insurance/WCB badges. Keep `showInsuranceBadge`, `showWcbBadge` and `googlePlaceId` disabled/empty until verified. Published gallery photos must remain real Phaneroo work.
 
 ## Documentation
 
