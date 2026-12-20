@@ -6,24 +6,13 @@ import { services } from "@/config/services";
 import { FaqList } from "@/components/ui";
 
 export function homeFaqs(locale: Locale) {
-  const fr = locale === "fr";
-  return fr ? [
-    { question: "Comment obtenir une estimation?", answer: "Commencez par le formulaire en ligne avec quelques photos et détails, ou appelez le (506) 871-6122. Nous clarifierons la portée et déterminerons si une visite est nécessaire." },
-    { question: "Travaillez-vous avec des matériaux fournis par le client?", answer: "Cela peut être discuté lors de l’estimation. Nous examinerons les spécifications, les quantités, l’état des matériaux et les conditions du site avant de confirmer la portée." },
-    { question: "Est-ce que je peux envoyer des plans pour un projet commercial?", answer: "Oui. Envoyez les plans ou un lien sécurisé à support@phanerooventures.com avec le lieu, la portée, les dates cibles et les exigences du chantier." },
-    { question: "Les heures de rendez-vous en ligne sont-elles confirmées?", answer: "Non. Le formulaire envoie une préférence. Le rendez-vous n’est confirmé qu’après notre réponse par courriel ou par téléphone." },
-  ] : [
-    { question: "How do I get an estimate?", answer: "Start with the online form, a few photos and project details, or call (506) 871-6122. We will clarify the scope and determine whether a visit is needed." },
-    { question: "Do you work with customer-supplied materials?", answer: "This can be discussed during the estimate. We review specifications, quantities, material condition and site conditions before confirming scope." },
-    { question: "Can I send plans for a commercial project?", answer: "Yes. Email plans or a secure link to support@phanerooventures.com with the location, scope, target dates and site requirements." },
-    { question: "Are online appointment times confirmed?", answer: "No. The form sends a preference. Your appointment is confirmed only after we follow up by email or phone." },
-  ];
+  return getMessages(locale).faq.items.map((item) => ({ question: item.question, answer: item.answer }));
 }
 
 export function FaqSection({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   const faqs = homeFaqs(locale);
-  return <section className="section-y bg-paper"><div className="container-x grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><div><p className="eyebrow mb-5 text-copper-dark">FAQ</p><h2 className="display text-4xl sm:text-5xl">{m.faq.title}</h2><p className="mt-5 leading-8 text-ink/65">{m.faq.body}</p></div><FaqList items={faqs} /></div></section>;
+  return <section id="faq" aria-labelledby="faq-heading" className="section-y bg-paper"><div className="container-x grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><div><p className="eyebrow mb-5 text-copper-dark">FAQ</p><h2 id="faq-heading" className="display text-4xl sm:text-5xl">{m.faq.title}</h2><p className="mt-5 leading-8 text-ink/65">{m.faq.body}</p></div><FaqList items={faqs} /></div></section>;
 }
 
 export function ServiceLinks({ locale }: { locale: Locale }) {
