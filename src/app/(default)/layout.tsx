@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: `${siteConfig.legalName} | Renovation in NB & NS`,
   description: siteConfig.description,
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/en" },
 };
 
 export default async function DefaultRootLayout({ children }: { children: React.ReactNode }) {

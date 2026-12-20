@@ -43,7 +43,7 @@ Copiez `.env.example` vers `.env.local` en développement. Sur Vercel, ajoutez l
 2. Dans Vercel, choisissez **Add New → Project** et importez le dépôt.
 3. Framework détecté : Next.js. Build : `npm run build`. Output : valeur par défaut.
 4. Ajoutez les variables d’environnement.
-5. Déployez, puis vérifiez `/en`, `/fr`, `/sitemap.xml`, `/robots.txt` et `/en/booking`.
+5. Déployez, puis vérifiez `/` (redirection vers `/en` ou `/fr`), `/en`, `/fr`, `/sitemap.xml`, `/robots.txt` et `/en/booking`.
 6. Ajoutez le domaine personnalisé et configurez le DNS.
 7. Mettez `NEXT_PUBLIC_SITE_URL` sur l’URL finale puis redéployez.
 
