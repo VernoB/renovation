@@ -2,13 +2,24 @@ import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import type { Locale, Service } from "@/types/content";
 import { cities } from "@/config/locations";
+import { getProjectPhoto, publishedProjects } from "@/config/projects";
 import { getMessages, localizedPath } from "@/messages";
 import { EstimateButton, PageHero, FaqList, Breadcrumbs } from "@/components/ui";
+import { FeaturedProjectPhoto } from "@/components/ui/ProjectPhoto";
+import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
+
+const servicePhotoIds: Partial<Record<Service["slug"], string[]>> = {
+  "trim-carpentry": ["laser-door"],
+  "renovation-turnovers": ["cabinet-assembly", "sink-detail"],
+  drywall: ["drywall-kitchen"],
+};
 
 export function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
   const m = getMessages(locale);
   const fr = locale === "fr";
   const faq = service.faq.map((item) => ({ question: item.question[locale], answer: item.answer[locale] }));
+  const photos = (servicePhotoIds[service.slug] ?? []).map((id) => getProjectPhoto(id)).filter((photo) => photo !== undefined);
+  const relatedProjects = service.slug === "renovation-turnovers" ? publishedProjects : [];
   return <>
     <PageHero eyebrow={fr ? "Service de rénovation" : "Renovation service"} title={service.title[locale]} body={service.description[locale]}>
       <EstimateButton locale={locale} label={m.common.estimate} />
@@ -16,6 +27,8 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
     </PageHero>
     <section className="section-y bg-paper-light"><div className="container-x">
       <Breadcrumbs items={[{ label: m.common.breadcrumbHome, href: localizedPath(locale) }, { label: "Services", href: localizedPath(locale, "/services") }, { label: service.title[locale] }]} />
+      {relatedProjects.length > 0 && <div className="mb-14 grid gap-8 lg:grid-cols-2">{relatedProjects.map((project) => <article key={project.id}><BeforeAfterSlider project={project} locale={locale} /><h2 className="mt-5 text-xl font-extrabold tracking-tight">{project.title[locale]}</h2><p className="mt-2 text-sm leading-7 text-ink/70">{project.summary[locale]}</p></article>)}</div>}
+      {photos.length > 0 && <div className={`mb-14 grid items-start gap-6 ${photos.length > 1 ? "md:grid-cols-2" : "max-w-2xl"}`}>{photos.map((photo) => <FeaturedProjectPhoto key={photo.id} photo={photo} locale={locale} sizes={photos.length > 1 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 42rem"} />)}</div>}
       <div className="grid gap-14 lg:grid-cols-[1fr_.8fr]">
         <div><p className="eyebrow mb-5 text-copper-dark">{fr ? "Ce que la portée peut inclure" : "What the scope can include"}</p><h2 className="display text-4xl sm:text-5xl">{fr ? "Un périmètre clair avant de commencer." : "A clear scope before work begins."}</h2><div className="mt-9 grid gap-3">{service.includes[locale].map((item) => <div key={item} className="flex items-start gap-3 rounded-xl border border-ink/10 bg-white p-5"><Check className="mt-0.5 shrink-0 text-copper" size={20} /><span className="font-semibold leading-7">{item}</span></div>)}</div></div>
         <aside className="h-fit rounded-3xl bg-ink p-8 text-white sm:p-10"><MapPin className="h-8 w-8 text-copper" strokeWidth={1.4} /><h2 className="display mt-6 text-3xl">{fr ? "Disponible dans votre secteur" : "Available in your area"}</h2><p className="mt-4 text-sm leading-7 text-white/75">{fr ? "Choisissez une ville pour voir les détails locaux et les autres services offerts." : "Choose a city to see local details and other available services."}</p><div className="mt-7 grid gap-2">{cities.map((city) => <Link key={city.slug} href={localizedPath(locale, `/locations/${city.slug}/${service.slug}`)} className="group flex items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold hover:bg-white/10">{city.name}<span className="text-xs text-white/70">{city.province}</span></Link>)}</div></aside>

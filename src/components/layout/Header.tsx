@@ -17,14 +17,17 @@ export function Logo({ locale, inverse = false }: { locale: Locale; inverse?: bo
   </Link>;
 }
 
-export function Header({ locale, overlay = true }: { locale: Locale; overlay?: boolean }) {
+export function Header({ locale, overlay }: { locale: Locale; overlay?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const m = getMessages(locale);
   const other: Locale = locale === "en" ? "fr" : "en";
   const current = pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
-  const inverse = overlay && !scrolled && !open;
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const useOverlay = overlay ?? isHome;
+  const inverse = useOverlay && !scrolled && !open;
+  const solid = !useOverlay || scrolled || open;
   const nav = [{ href: "/services", label: m.nav.services }, { href: "/locations", label: m.nav.locations }, { href: "/contractors", label: m.nav.contractors }, { href: "/guides", label: m.nav.guides }];
 
   useEffect(() => {
@@ -35,7 +38,7 @@ export function Header({ locale, overlay = true }: { locale: Locale; overlay?: b
   }, []);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open]);
 
-  return <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "bg-paper-light/95 shadow-sm backdrop-blur-xl" : "bg-transparent"}`}>
+  return <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${solid ? "bg-paper-light/95 shadow-sm backdrop-blur-xl" : "bg-transparent"}`}>
     <div className="container-x flex h-[5.2rem] items-center justify-between gap-5">
       <Logo locale={locale} inverse={inverse} />
       <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">

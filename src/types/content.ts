@@ -32,13 +32,27 @@ export type Service = {
 export type Project = {
   id: string;
   title: LocalizedText;
-  location: string;
+  location: LocalizedText;
   service: ServiceSlug;
+  serviceLabel: LocalizedText;
+  summary: LocalizedText;
   beforeImage: string | null;
   afterImage: string | null;
   beforeAlt: LocalizedText;
   afterAlt: LocalizedText;
+  width: number;
+  height: number;
   status: "placeholder" | "published";
+};
+
+export type ProjectPhoto = {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  title: LocalizedText;
+  caption: LocalizedText;
+  alt: LocalizedText;
 };
 
 export type Guide = {
