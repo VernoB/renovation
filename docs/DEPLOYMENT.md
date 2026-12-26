@@ -3,7 +3,7 @@
 ## 1. Préparer Resend
 
 1. Créez un compte sur [Resend](https://resend.com).
-2. Ajoutez et vérifiez le domaine d’envoi (idéalement `phaneroogroup.com`).
+2. Ajoutez et vérifiez le domaine d’envoi `phanerooventures.com`.
 3. Configurez les enregistrements DNS demandés : SPF/DKIM et, si proposé, DMARC.
 4. Créez une clé API limitée à l’envoi.
 5. Utilisez une adresse d’expédition vérifiée, par exemple :
