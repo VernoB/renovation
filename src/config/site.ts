@@ -1,8 +1,8 @@
 import type { Locale } from "@/types/content";
 
 export const siteConfig = {
-  legalName: "Phaneroo Group Inc.",
-  tradeName: "Phaneroo Ventures",
+  legalName: "Phaneroo Renovation Inc.",
+  tradeName: "Phaneroo Renovation",
   alternateName: "Phaneroo",
   description:
     "Residential renovation, complete basements, kitchen cabinets, bathroom remodeling and drywall in Moncton, Dieppe, Riverview, New Brunswick and Halifax, Nova Scotia.",

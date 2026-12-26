@@ -14,7 +14,7 @@ import { trackEvent } from "@/lib/analytics";
 export function Logo({ locale, inverse = false }: { locale: Locale; inverse?: boolean }) {
   return <Link href={localizedPath(locale)} className="inline-flex min-h-11 items-center gap-3">
     <Image src="/phaneroo-mark.svg" alt="" width={40} height={40} className={`h-10 w-10 rounded-lg ${inverse ? "ring-1 ring-white/40" : "ring-1 ring-ink/10"}`} />
-    <span><span className={`block text-lg font-extrabold tracking-tight ${inverse ? "text-white" : "text-ink"}`}>PHANEROO</span><span className={`block text-[.58rem] font-bold tracking-[.22em] ${inverse ? "text-white/75" : "text-ink/65"}`}>GROUP INC.</span><span className="sr-only"> — {locale === "fr" ? "accueil" : "home"}</span></span>
+    <span><span className={`block text-lg font-extrabold tracking-tight ${inverse ? "text-white" : "text-ink"}`}>PHANEROO</span><span className={`block text-[.58rem] font-bold tracking-[.22em] ${inverse ? "text-white/75" : "text-ink/65"}`}>RENOVATION INC.</span><span className="sr-only"> — {locale === "fr" ? "accueil" : "home"}</span></span>
   </Link>;
 }
 

@@ -1,4 +1,4 @@
-# Phaneroo Group Inc. — Website
+# Phaneroo Renovation Inc. — Website
 
 Bilingual (English default / French) Next.js website for residential and commercial renovation services in New Brunswick and Nova Scotia.
 

@@ -57,6 +57,6 @@ A practical interior order is: moisture and repairs, drywall, cabinets or fixtur
 
 ## 10. Ask for a written estimate with photos attached
 
-A useful request includes the city, rooms involved, whether the home will stay occupied, photos, and a realistic start window. Send it through the [estimate form](/en/booking), email support@phanerooventures.com, or call (506) 871-6122. Phaneroo Group Inc. reviews interior finishing, cabinets, bathrooms and basement scopes for homeowners in New Brunswick and Nova Scotia.
+A useful request includes the city, rooms involved, whether the home will stay occupied, photos, and a realistic start window. Send it through the [estimate form](/en/booking), email support@phanerooventures.com, or call (506) 871-6122. Phaneroo Renovation Inc. reviews interior finishing, cabinets, bathrooms and basement scopes for homeowners in New Brunswick and Nova Scotia.
 
 Budget work is not a shorter list of wishes. It is a clear order of repairs and finishes that make the house easier to live in, without opening more of the building than the plan can support.

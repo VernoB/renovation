@@ -29,7 +29,7 @@ export function BlogArticlePage({ locale, post }: { locale: Locale; post: BlogPo
         <p className="eyebrow mb-6 text-copper-light">{post.category} · {post.readingTime}</p>
         <h1 className="display text-balance text-4xl leading-[1.08] sm:text-6xl">{post.title}</h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">{post.description}</p>
-        <p className="mt-7 flex items-center gap-2 text-xs text-white/70"><Clock size={14} /><time dateTime={post.date}>{new Date(`${post.date}T12:00:00Z`).toLocaleDateString(fr ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> · Phaneroo Group Inc.</p>
+        <p className="mt-7 flex items-center gap-2 text-xs text-white/70"><Clock size={14} /><time dateTime={post.date}>{new Date(`${post.date}T12:00:00Z`).toLocaleDateString(fr ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time> · Phaneroo Renovation Inc.</p>
       </div></header>
       <div className="bg-paper-light py-14 sm:py-20"><div className="container-x max-w-3xl">
         <Breadcrumbs items={[{ label: m.common.breadcrumbHome, href: localizedPath(locale) }, { label: m.nav.blog, href: localizedPath(locale, "/blog") }, { label: post.title }]} />

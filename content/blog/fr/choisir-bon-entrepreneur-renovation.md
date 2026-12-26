@@ -59,6 +59,6 @@ Un entrepreneur utile vous dira quand la peinture doit attendre le tirage, quand
 
 ## Rendez la première demande facile à traiter
 
-Envoyez la ville, les pièces, des photos, l’occupation et la fenêtre de départ par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à support@phanerooventures.com ou appeler le (506) 871-6122. Phaneroo Group Inc. examine les demandes résidentielles de finition, d’armoires, de salle de bain et de sous-sol pour les propriétaires du Nouveau-Brunswick et de la Nouvelle-Écosse, puis fait le suivi pour clarifier la prochaine étape.
+Envoyez la ville, les pièces, des photos, l’occupation et la fenêtre de départ par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à support@phanerooventures.com ou appeler le (506) 871-6122. Phaneroo Renovation Inc. examine les demandes résidentielles de finition, d’armoires, de salle de bain et de sous-sol pour les propriétaires du Nouveau-Brunswick et de la Nouvelle-Écosse, puis fait le suivi pour clarifier la prochaine étape.
 
 Le bon entrepreneur est celui dont la portée écrite, les photos, la communication et les habitudes de chantier correspondent à la maison que vous habitez. Prenez le temps de comparer ces éléments avant de comparer les totaux.

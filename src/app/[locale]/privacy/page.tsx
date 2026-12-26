@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export function generateStaticParams() { return localeStaticParams(); }
 export async function generateMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  return pageMetadata({ locale, path: "/privacy", title: locale === "fr" ? "Politique de confidentialité" : "Privacy Policy", description: locale === "fr" ? "Comment Phaneroo Group Inc. traite vos coordonnées et photos de chantier conformément à la LPRPDE." : "How Phaneroo Group Inc. handles your contact details and project photos under PIPEDA." });
+  return pageMetadata({ locale, path: "/privacy", title: locale === "fr" ? "Politique de confidentialité" : "Privacy Policy", description: locale === "fr" ? "Comment Phaneroo Renovation Inc. traite vos coordonnées et photos de chantier conformément à la LPRPDE." : "How Phaneroo Renovation Inc. handles your contact details and project photos under PIPEDA." });
 }
 export default async function Page({ params }: { params: LocaleParams }) {
   const locale = await resolveLocale(params);

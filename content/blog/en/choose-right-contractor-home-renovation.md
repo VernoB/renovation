@@ -63,6 +63,6 @@ In Dieppe and other bilingual communities, confirm whether estimates, site notes
 
 ## Make the first request easy to answer
 
-Send the city, rooms, photos, occupancy and start window through the [estimate form](/en/booking). You can also email support@phanerooventures.com or call (506) 871-6122. Phaneroo Group Inc. reviews residential finishing, cabinet, bathroom and basement requests for New Brunswick and Nova Scotia homeowners and follows up to clarify the next step.
+Send the city, rooms, photos, occupancy and start window through the [estimate form](/en/booking). You can also email support@phanerooventures.com or call (506) 871-6122. Phaneroo Renovation Inc. reviews residential finishing, cabinet, bathroom and basement requests for New Brunswick and Nova Scotia homeowners and follows up to clarify the next step.
 
 The right contractor is the one whose written scope, photos, communication and site habits match the house you live in. Take the time to compare those items before you compare the totals.

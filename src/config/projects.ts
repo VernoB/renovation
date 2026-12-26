@@ -90,8 +90,8 @@ export const projectPhotos: ProjectPhoto[] = [
       fr: "Brown Verno assemble des armoires de cuisine blanches sur place pendant la rénovation d’un logement au sous-sol dans le Grand Moncton, au Nouveau-Brunswick.",
     },
     alt: {
-      en: "Brown Verno of Phaneroo Group assembling white kitchen cabinet boxes on site in a New Brunswick basement suite, with tools and cabinet parts on the floor.",
-      fr: "Brown Verno de Phaneroo Group assemble des caissons d’armoires de cuisine blancs sur place dans un logement au sous-sol au Nouveau-Brunswick, avec outils et pièces au sol.",
+      en: "Brown Verno of Phaneroo Renovation assembling white kitchen cabinet boxes on site in a New Brunswick basement suite, with tools and cabinet parts on the floor.",
+      fr: "Brown Verno de Phaneroo Renovation assemble des caissons d’armoires de cuisine blancs sur place dans un logement au sous-sol au Nouveau-Brunswick, avec outils et pièces au sol.",
     },
   },
   {

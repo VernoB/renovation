@@ -24,8 +24,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     headline: guide.title[locale], description: guide.excerpt[locale],
     datePublished: guide.publishedAt, dateModified: guide.publishedAt,
     inLanguage: locale === "fr" ? "fr-CA" : "en-CA",
-    author: { "@type": "Organization", name: "Phaneroo Group Inc." },
-    publisher: { "@type": "Organization", name: "Phaneroo Group Inc." },
+    author: { "@type": "Organization", name: "Phaneroo Renovation Inc." },
+    publisher: { "@type": "Organization", name: "Phaneroo Renovation Inc." },
     mainEntityOfPage: { "@type": "WebPage", "@id": path },
   };
   return <main id="main-content">

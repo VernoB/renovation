@@ -1,13 +1,13 @@
-# Checklist Google Business Profile & SEO local — Phaneroo Group Inc.
+# Checklist Google Business Profile & SEO local — Phaneroo Renovation Inc.
 
 Objectif : relier une fiche Google Business Profile (GBP) réelle et vérifiée au site, puis afficher de vrais avis sans jamais inventer de preuve sociale.
 
 ## 1. Créer ou revendiquer la fiche
 
 1. Connectez-vous à [Google Business Profile](https://www.google.com/business/) avec le compte qui restera propriétaire de l’entreprise.
-2. Recherchez **Phaneroo Group Inc.** pour éviter un doublon.
+2. Recherchez **Phaneroo Renovation Inc.** pour éviter un doublon.
 3. Si la fiche existe, demandez-en la propriété. Sinon, créez-la.
-4. Utilisez le nom réel : **Phaneroo Group Inc.** Ne pas ajouter de mots-clés dans le nom.
+4. Utilisez le nom réel : **Phaneroo Renovation Inc.** Ne pas ajouter de mots-clés dans le nom.
 5. Choisissez le type de fiche adapté :
    - entreprise desservant des clients à leur adresse, sans adresse d’accueil publique : configurez une **zone de service** et masquez l’adresse si Google le permet ;
    - si un atelier/bureau reçoit réellement des clients : utilisez l’adresse exacte et vérifiable.
@@ -34,7 +34,7 @@ Objectif : relier une fiche Google Business Profile (GBP) réelle et vérifiée 
 ## 4. Récupérer le Place ID
 
 1. Utilisez l’outil officiel [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder).
-2. Recherchez la fiche vérifiée **Phaneroo Group Inc.**
+2. Recherchez la fiche vérifiée **Phaneroo Renovation Inc.**
 3. Copiez le Place ID (souvent commençant par `ChIJ...`).
 4. Sur Vercel, ajoutez :
 

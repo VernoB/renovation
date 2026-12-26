@@ -43,4 +43,4 @@ Les pièces gris froid cèdent la place à des neutres plus chauds : murs blanc 
 
 Choisissez la tendance qui correspond à un problème réel. Un sous-sol humide ne se règle pas par une nouvelle couleur d’armoire. Une cuisine à l’étroit ne se règle pas par une douche vitrée. Écrivez les pièces, l’occupation et les contraintes d’hiver, puis demandez une soumission ciblée. Envoyez des photos et la ville par le [formulaire de soumission](/fr/booking), par courriel à support@phanerooventures.com, ou au (506) 871-6122.
 
-Phaneroo Group Inc. examine les projets de sous-sol, d’armoires, de salle de bain et de finition intérieure au Nouveau-Brunswick et en Nouvelle-Écosse. Un plan 2027 est plus solide lorsqu’il part de la maison que vous avez, de la saison où vous travaillerez, et des pièces que vous devez utiliser chaque jour.
+Phaneroo Renovation Inc. examine les projets de sous-sol, d’armoires, de salle de bain et de finition intérieure au Nouveau-Brunswick et en Nouvelle-Écosse. Un plan 2027 est plus solide lorsqu’il part de la maison que vous avez, de la saison où vous travaillerez, et des pièces que vous devez utiliser chaque jour.

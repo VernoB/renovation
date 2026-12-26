@@ -1,4 +1,4 @@
-# Validation finale — Phaneroo Group Inc.
+# Validation finale — Phaneroo Renovation Inc.
 
 Date : 17 décembre 2026
 

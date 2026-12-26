@@ -66,4 +66,4 @@ Many houses need both. You might remodel a basement bathroom and renovate the up
 
 If the rooms stay and the surfaces change, you are likely renovating. If walls, plumbing locations or the use of the space change, you are likely remodeling. Send the city, photos, rooms involved and which of those descriptions fits through the [estimate form](/en/booking). You can also email support@phanerooventures.com or call (506) 871-6122.
 
-Phaneroo Group Inc. reviews both refresh scopes and larger basement, cabinet and bathroom projects for homeowners in New Brunswick and Nova Scotia. The first useful step is a clear description of whether you are restoring the rooms you have or changing how those rooms are built.
+Phaneroo Renovation Inc. reviews both refresh scopes and larger basement, cabinet and bathroom projects for homeowners in New Brunswick and Nova Scotia. The first useful step is a clear description of whether you are restoring the rooms you have or changing how those rooms are built.
