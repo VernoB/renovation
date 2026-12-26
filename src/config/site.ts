@@ -11,7 +11,7 @@ export const siteConfig = {
     name: "Brown Verno",
     phoneDisplay: "(506) 871-6122",
     phoneHref: "+15068716122",
-    email: "support@phanerooventures.com",
+    email: "contact@phanerooventures.com",
     address: {
       streetAddress: "59 Redmond Street",
       addressLocality: "Moncton",

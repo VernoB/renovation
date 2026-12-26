@@ -14,7 +14,7 @@ faqs:
   - question: "Ai-je besoin d’un permis pour des travaux de gypse au Nouveau-Brunswick ou en Nouvelle-Écosse?"
     answer: "Une réparation à l’identique n’en demande souvent pas, mais déplacer des murs, aménager un logement au sous-sol, toucher une séparation coupe-feu ou faire de la plomberie et de l’électricité en demande habituellement un. Vérifiez auprès de votre municipalité, comme la Ville de Moncton ou la Municipalité régionale d’Halifax."
   - question: "Comment obtenir une estimation pour une réparation de gypse?"
-    answer: "Envoyez des photos, la ville, les dimensions approximatives et si les murs seront repeints à support@phanerooventures.com ou appelez le (506) 871-6122. Nous confirmerons si un appel ou une visite est la bonne prochaine étape."
+    answer: "Envoyez des photos, la ville, les dimensions approximatives et si les murs seront repeints à contact@phanerooventures.com ou appelez le (506) 871-6122. Nous confirmerons si un appel ou une visite est la bonne prochaine étape."
 ---
 
 
@@ -87,4 +87,4 @@ Consultez notre [service de pose et tirage de joints de gypse](https://www.phane
 
 ## Demandez une estimation
 
-Prêt à réparer cette fissure ou à finir les murs de votre sous-sol? [Réservez une estimation en ligne](https://www.phanerooventures.com/fr/booking), écrivez à **support@phanerooventures.com** ou appelez le **(506) 871-6122**. Nous travaillons en français et en anglais dans le Grand Moncton, à Fredericton, à Saint John, à Halifax et à Dartmouth.
+Prêt à réparer cette fissure ou à finir les murs de votre sous-sol? [Réservez une estimation en ligne](https://www.phanerooventures.com/fr/booking), écrivez à **contact@phanerooventures.com** ou appelez le **(506) 871-6122**. Nous travaillons en français et en anglais dans le Grand Moncton, à Fredericton, à Saint John, à Halifax et à Dartmouth.

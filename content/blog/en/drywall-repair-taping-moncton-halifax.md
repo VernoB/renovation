@@ -14,7 +14,7 @@ faqs:
   - question: "Do I need a permit for drywall work in New Brunswick or Nova Scotia?"
     answer: "Like-for-like repairs often do not, but work that moves walls, adds a basement suite, touches a fire separation or comes with plumbing and electrical changes usually does. Confirm with your municipality, such as the City of Moncton or Halifax Regional Municipality, before work starts."
   - question: "How do I get an estimate for drywall repair or taping?"
-    answer: "Send photos, the city, rough room sizes and whether the walls will be painted afterwards to support@phanerooventures.com or call (506) 871-6122. We will confirm whether a call or site visit is the right next step."
+    answer: "Send photos, the city, rough room sizes and whether the walls will be painted afterwards to contact@phanerooventures.com or call (506) 871-6122. We will confirm whether a call or site visit is the right next step."
 ---
 
 
@@ -89,4 +89,4 @@ See our [drywall installation and taping service](https://www.phanerooventures.c
 
 ## Request an estimate
 
-Ready to fix that crack or finish your basement walls? [Book an estimate online](https://www.phanerooventures.com/en/booking), email **support@phanerooventures.com** or call **(506) 871-6122**. We work in English and French across Greater Moncton, Fredericton, Saint John, Halifax and Dartmouth.
+Ready to fix that crack or finish your basement walls? [Book an estimate online](https://www.phanerooventures.com/en/booking), email **contact@phanerooventures.com** or call **(506) 871-6122**. We work in English and French across Greater Moncton, Fredericton, Saint John, Halifax and Dartmouth.

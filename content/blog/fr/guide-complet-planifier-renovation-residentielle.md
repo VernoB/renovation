@@ -58,6 +58,6 @@ Des photos d’ensemble de chaque pièce, des gros plans des dommages, la hauteu
 
 ## Mettez la demande par écrit
 
-Envoyez la ville, les pièces concernées, l’occupation, des photos, une fourchette de budget et la fenêtre de départ par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à support@phanerooventures.com ou appeler le (506) 871-6122. Phaneroo Renovation Inc. utilise ce premier dossier pour clarifier si une visite est nécessaire et comment la séquence de finition devrait se dérouler.
+Envoyez la ville, les pièces concernées, l’occupation, des photos, une fourchette de budget et la fenêtre de départ par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à contact@phanerooventures.com ou appeler le (506) 871-6122. Phaneroo Renovation Inc. utilise ce premier dossier pour clarifier si une visite est nécessaire et comment la séquence de finition devrait se dérouler.
 
 La planification n’élimine pas toutes les surprises dans une maison plus ancienne de l’Atlantique. Elle garde toutefois les travaux centrés sur des pièces réelles, des conditions réelles et une séquence que le ménage peut suivre.

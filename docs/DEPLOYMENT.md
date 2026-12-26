@@ -7,9 +7,9 @@
 3. Configurez les enregistrements DNS demandés : SPF/DKIM et, si proposé, DMARC.
 4. Créez une clé API limitée à l’envoi.
 5. Utilisez une adresse d’expédition vérifiée, par exemple :
-   `Phaneroo Renovation <estimates@phaneroogroup.com>`.
+   `Phaneroo Renovation <contact@phanerooventures.com>`.
 
-Les demandes sont envoyées à `BOOKING_TO_EMAIL` (par défaut `support@phanerooventures.com`) et un accusé de réception part vers le client.
+Les demandes sont envoyées à `BOOKING_TO_EMAIL` (par défaut `contact@phanerooventures.com`) et un accusé de réception part vers le client.
 
 ## 2. Variables à configurer
 

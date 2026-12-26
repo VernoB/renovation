@@ -57,6 +57,6 @@ Un ordre intérieur pratique est le suivant : humidité et réparations, gypse, 
 
 ## 10. Demandez une soumission écrite avec des photos
 
-Une demande utile comprend la ville, les pièces concernées, si la maison restera habitée, des photos et une fenêtre de départ réaliste. Envoyez-la par le [formulaire de soumission](/fr/booking), par courriel à support@phanerooventures.com, ou au (506) 871-6122. Phaneroo Renovation Inc. examine les portées de finition intérieure, d’armoires, de salles de bain et de sous-sol pour les propriétaires du Nouveau-Brunswick et de la Nouvelle-Écosse.
+Une demande utile comprend la ville, les pièces concernées, si la maison restera habitée, des photos et une fenêtre de départ réaliste. Envoyez-la par le [formulaire de soumission](/fr/booking), par courriel à contact@phanerooventures.com, ou au (506) 871-6122. Phaneroo Renovation Inc. examine les portées de finition intérieure, d’armoires, de salles de bain et de sous-sol pour les propriétaires du Nouveau-Brunswick et de la Nouvelle-Écosse.
 
 Un travail à petit budget est un ordre clair de réparations et de finis qui rendent la maison plus simple à habiter, sans ouvrir plus de bâtiment que le plan peut soutenir.

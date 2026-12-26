@@ -41,6 +41,6 @@ Cool grey rooms are giving way to warmer neutrals: off-white walls, wood tones, 
 
 ## How to use a trend without rebuilding the whole house
 
-Pick the trend that matches a real problem. A damp basement is not solved by a new cabinet colour. A cramped kitchen is not solved by a glass shower. Write the rooms, the occupancy and the winter constraints, then request a scoped estimate. Send photos and the city through the [estimate form](/en/booking), email support@phanerooventures.com, or call (506) 871-6122.
+Pick the trend that matches a real problem. A damp basement is not solved by a new cabinet colour. A cramped kitchen is not solved by a glass shower. Write the rooms, the occupancy and the winter constraints, then request a scoped estimate. Send photos and the city through the [estimate form](/en/booking), email contact@phanerooventures.com, or call (506) 871-6122.
 
 Phaneroo Renovation Inc. reviews basement, cabinet, bathroom and interior finishing projects in New Brunswick and Nova Scotia. A 2027 plan is strongest when it starts from the house you have, the season you will work in, and the rooms you need to use every day.

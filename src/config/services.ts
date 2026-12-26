@@ -163,7 +163,7 @@ export const services: Service[] = [
     seoDescription: { en: "Drywall, paint, flooring and trim packages for general contractors in New Brunswick and Nova Scotia. Send plans for review.", fr: "Forfaits gypse, peinture, plancher et moulures pour entrepreneurs généraux au Nouveau-Brunswick et en Nouvelle-Écosse. Envoyez vos plans." },
     includes: { en: ["Drywall, paint, flooring and trim packages", "Commercial and multi-unit finishing", "Bilingual site communication", "WHMIS, Fall Protection and Aerial Lift certifications", "Plan review by email"], fr: ["Forfaits gypse, peinture, plancher et moulures", "Finition commerciale et multilogement", "Communication bilingue sur chantier", "Certifications SIMDUT, protection contre les chutes et nacelle", "Examen des plans par courriel"] },
     keywords: { en: ["drywall subcontractor", "commercial finishing contractor", "renovation subcontractor"], fr: ["sous-traitant gypse", "finition commerciale", "sous-traitance rénovation"] },
-    faq: [faq("How do I send plans for review?", "Comment envoyer des plans pour examen?", "Email the plan set or a secure link to support@phanerooventures.com with the location, scope and target dates.", "Envoyez les plans ou un lien sécurisé à support@phanerooventures.com avec le lieu, la portée et les dates visées.")],
+    faq: [faq("How do I send plans for review?", "Comment envoyer des plans pour examen?", "Email the plan set or a secure link to contact@phanerooventures.com with the location, scope and target dates.", "Envoyez les plans ou un lien sécurisé à contact@phanerooventures.com avec le lieu, la portée et les dates visées.")],
     related: ["drywall", "painting", "flooring", "trim-carpentry"],
     photoIds: [],
     projectIds: [],

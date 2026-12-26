@@ -58,6 +58,6 @@ Wide shots of each room, close-ups of damage, ceiling height in the basement, an
 
 ## Put the request in writing
 
-Send the city, rooms involved, occupancy, photos, budget range and start window through the [estimate form](/en/booking). You can also email support@phanerooventures.com or call (506) 871-6122. Phaneroo Renovation Inc. uses that first package to clarify whether a visit is needed and how the finishing sequence should run.
+Send the city, rooms involved, occupancy, photos, budget range and start window through the [estimate form](/en/booking). You can also email contact@phanerooventures.com or call (506) 871-6122. Phaneroo Renovation Inc. uses that first package to clarify whether a visit is needed and how the finishing sequence should run.
 
 Planning will not remove every surprise in an older Atlantic house. It does keep the work focused on real rooms, real conditions and a sequence the household can follow.

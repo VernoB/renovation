@@ -64,6 +64,6 @@ Plusieurs maisons ont besoin des deux. Vous pourriez réaménager une salle de b
 
 ## Choisissez le nom qui correspond aux travaux, puis demandez une soumission ciblée
 
-Si les pièces restent et que les surfaces changent, vous rénovez probablement. Si les murs, les emplacements de plomberie ou l’usage de l’espace changent, vous réaménagez probablement. Envoyez la ville, des photos, les pièces concernées et laquelle de ces descriptions convient par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à support@phanerooventures.com ou appeler le (506) 871-6122.
+Si les pièces restent et que les surfaces changent, vous rénovez probablement. Si les murs, les emplacements de plomberie ou l’usage de l’espace changent, vous réaménagez probablement. Envoyez la ville, des photos, les pièces concernées et laquelle de ces descriptions convient par le [formulaire de soumission](/fr/booking). Vous pouvez aussi écrire à contact@phanerooventures.com ou appeler le (506) 871-6122.
 
 Phaneroo Renovation Inc. examine autant les portées de rafraîchissement que les projets plus larges de sous-sol, d’armoires et de salle de bain pour les propriétaires du Nouveau-Brunswick et de la Nouvelle-Écosse. La première étape utile est une description claire : restaurez-vous les pièces que vous avez, ou changez-vous la façon dont ces pièces sont construites?
