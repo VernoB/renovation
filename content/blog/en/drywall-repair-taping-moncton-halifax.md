@@ -85,8 +85,8 @@ Older homes in Saint John, Fredericton and parts of Halifax often still have pla
 - Whether there was water damage, and whether it has been fixed.
 - Whether you want the repaint included.
 
-See our [drywall installation and taping service](https://www.phanerooventures.com/en/services/drywall), local pages for [Moncton](https://www.phanerooventures.com/en/locations/moncton/drywall) and [Halifax](https://www.phanerooventures.com/en/locations/halifax/drywall), or browse [all services](https://www.phanerooventures.com/en/services).
+See our [drywall installation and taping service](https://www.phaneroorenovation.com/en/services/drywall), local pages for [Moncton](https://www.phaneroorenovation.com/en/locations/moncton/drywall) and [Halifax](https://www.phaneroorenovation.com/en/locations/halifax/drywall), or browse [all services](https://www.phaneroorenovation.com/en/services).
 
 ## Request an estimate
 
-Ready to fix that crack or finish your basement walls? [Book an estimate online](https://www.phanerooventures.com/en/booking), email **contact@phanerooventures.com** or call **(506) 871-6122**. We work in English and French across Greater Moncton, Fredericton, Saint John, Halifax and Dartmouth.
+Ready to fix that crack or finish your basement walls? [Book an estimate online](https://www.phaneroorenovation.com/en/booking), email **contact@phanerooventures.com** or call **(506) 871-6122**. We work in English and French across Greater Moncton, Fredericton, Saint John, Halifax and Dartmouth.

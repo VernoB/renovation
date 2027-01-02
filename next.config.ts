@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
     CSP_NONCE_BUILD_ENABLED: nonceBuildEnabled ? "true" : "false",
   },
   experimental: isProduction && process.env.CSP_SRI_DISABLED !== "true" ? { sri: { algorithm: "sha256" } } : undefined,
+  async redirects() {
+    return [
+      { source: "/pricing", destination: "/en/booking", statusCode: 301 },
+      { source: "/en/pricing", destination: "/en/booking", statusCode: 301 },
+      { source: "/fr/pricing", destination: "/fr/booking", statusCode: 301 },
+      { source: "/services/art-direction", destination: "/en/services", statusCode: 301 },
+      { source: "/en/services/art-direction", destination: "/en/services", statusCode: 301 },
+      { source: "/fr/services/art-direction", destination: "/fr/services", statusCode: 301 },
+      { source: "/portfolio", destination: "/en/portfolio", statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       {

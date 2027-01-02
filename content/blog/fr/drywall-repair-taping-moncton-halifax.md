@@ -83,8 +83,8 @@ Plusieurs maisons anciennes de Saint John, de Fredericton et de certains quartie
 - S’il y a eu un dégât d’eau et s’il a été réparé.
 - Si vous voulez inclure la peinture.
 
-Consultez notre [service de pose et tirage de joints de gypse](https://www.phanerooventures.com/fr/services/drywall), nos pages locales pour [Moncton](https://www.phanerooventures.com/fr/locations/moncton/drywall) et [Halifax](https://www.phanerooventures.com/fr/locations/halifax/drywall), ou [tous nos services](https://www.phanerooventures.com/fr/services).
+Consultez notre [service de pose et tirage de joints de gypse](https://www.phaneroorenovation.com/fr/services/drywall), nos pages locales pour [Moncton](https://www.phaneroorenovation.com/fr/locations/moncton/drywall) et [Halifax](https://www.phaneroorenovation.com/fr/locations/halifax/drywall), ou [tous nos services](https://www.phaneroorenovation.com/fr/services).
 
 ## Demandez une estimation
 
-Prêt à réparer cette fissure ou à finir les murs de votre sous-sol? [Réservez une estimation en ligne](https://www.phanerooventures.com/fr/booking), écrivez à **contact@phanerooventures.com** ou appelez le **(506) 871-6122**. Nous travaillons en français et en anglais dans le Grand Moncton, à Fredericton, à Saint John, à Halifax et à Dartmouth.
+Prêt à réparer cette fissure ou à finir les murs de votre sous-sol? [Réservez une estimation en ligne](https://www.phaneroorenovation.com/fr/booking), écrivez à **contact@phanerooventures.com** ou appelez le **(506) 871-6122**. Nous travaillons en français et en anglais dans le Grand Moncton, à Fredericton, à Saint John, à Halifax et à Dartmouth.

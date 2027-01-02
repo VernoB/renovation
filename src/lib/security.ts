@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { resolveSiteUrl } from "@/config/site";
 
 export const securityLimits = {
   maxImages: 5,
@@ -40,15 +41,16 @@ export function isTrustedOrigin(request: Request): boolean {
   if (process.env.NODE_ENV !== "production") return true;
   const origin = request.headers.get("origin");
   const referer = request.headers.get("referer");
-  const configured = process.env.NEXT_PUBLIC_SITE_URL;
   const allowed = new Set<string>([
+    "https://phaneroorenovation.com",
+    "https://www.phaneroorenovation.com",
     "https://phaneroogroup.com",
     "https://www.phaneroogroup.com",
     "https://phanerooventures.com",
     "https://www.phanerooventures.com",
   ]);
   try {
-    if (configured) allowed.add(new URL(configured).origin);
+    allowed.add(new URL(resolveSiteUrl()).origin);
     // Same-origin requests are valid for the current deployment (including Vercel previews).
     allowed.add(new URL(request.url).origin);
     if (origin) return allowed.has(new URL(origin).origin);

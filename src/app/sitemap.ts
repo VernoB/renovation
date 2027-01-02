@@ -7,7 +7,7 @@ import { getBlogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");
-  const staticPaths = ["", "/services", "/locations", "/contractors", "/guides", "/blog", "/booking", "/privacy"];
+  const staticPaths = ["", "/services", "/portfolio", "/locations", "/contractors", "/guides", "/blog", "/booking", "/privacy"];
   const entries: MetadataRoute.Sitemap = [];
 
   const push = (enPath: string, frPath: string, priority: number, changeFrequency: "weekly" | "monthly") => {

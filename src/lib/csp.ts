@@ -1,3 +1,5 @@
+import { resolveSiteUrl } from "../config/site";
+
 export type CspOptions = {
   nonce?: string;
   isDev?: boolean;
@@ -28,7 +30,7 @@ export function buildCsp({ nonce, isDev = false, reportUri }: CspOptions = {}): 
     : `'self' 'unsafe-inline' https://challenges.cloudflare.com${gaScript}`;
   const styleSrc = nonce ? `'self' 'nonce-${nonce}'` : "'self' 'unsafe-inline'";
   const report = reportUri?.trim();
-  const securePublicUrl = process.env.NEXT_PUBLIC_SITE_URL?.startsWith("https://") ?? true;
+  const securePublicUrl = resolveSiteUrl().startsWith("https://");
 
   return [
     "default-src 'self'",
@@ -87,7 +89,7 @@ export function cspReportUri() {
 export function reportingEndpointsHeader() {
   const report = cspReportUri();
   if (!report) return null;
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.phanerooventures.com";
+  const base = resolveSiteUrl();
   try {
     return `csp-endpoint="${new URL(report, base).toString()}"`;
   } catch {

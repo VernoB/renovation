@@ -1,12 +1,27 @@
 import type { Locale } from "@/types/content";
 
+/** Canonical public origin. Production must stay on this host even if an env var is unset or still points at another brand. */
+export const DEFAULT_SITE_URL = "https://www.phaneroorenovation.com";
+
+export function resolveSiteUrl(value = process.env.NEXT_PUBLIC_SITE_URL) {
+  const trimmed = value?.trim().replace(/\/$/, "") ?? "";
+  if (!trimmed || trimmed.toLowerCase().includes("phanerooventures")) return DEFAULT_SITE_URL;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return DEFAULT_SITE_URL;
+    return parsed.origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 export const siteConfig = {
   legalName: "Phaneroo Renovation Inc.",
   tradeName: "Phaneroo Renovation",
   alternateName: "Phaneroo",
   description:
     "Residential renovation, complete basements, kitchen cabinets, bathroom remodeling and drywall in Moncton, Dieppe, Riverview, New Brunswick and Halifax, Nova Scotia.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.phanerooventures.com",
+  url: resolveSiteUrl(),
   contact: {
     name: "Brown Verno",
     phoneDisplay: "(506) 871-6122",

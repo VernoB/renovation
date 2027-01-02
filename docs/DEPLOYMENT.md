@@ -17,7 +17,7 @@ Copiez `.env.example` vers `.env.local` en développement. Sur Vercel, ajoutez l
 
 | Variable | Obligatoire | Exposition | Rôle |
 |---|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Oui | Publique | URL canonique, sitemap, OpenGraph |
+| `NEXT_PUBLIC_SITE_URL` | Non | Publique | URL canonique, sitemap, OpenGraph. Défaut : `https://www.phaneroorenovation.com`. Toute valeur contenant `phanerooventures` est ignorée. |
 | `CSP_NONCE_ENABLED` | Recommandé pour CSP stricte | Serveur | Nonce par requête + `strict-dynamic`; active le rendu dynamique |
 | `CSP_REPORT_URI` | Optionnel | Serveur | Endpoint de rapports CSP, ex. `/api/csp-report` |
 | `CSP_REPORTS_ENABLED` | Optionnel | Serveur | Active l’endpoint de collecte |
@@ -45,7 +45,7 @@ Copiez `.env.example` vers `.env.local` en développement. Sur Vercel, ajoutez l
 4. Ajoutez les variables d’environnement.
 5. Déployez, puis vérifiez `/` (redirection vers `/en` ou `/fr`), `/en`, `/fr`, `/sitemap.xml`, `/robots.txt` et `/en/booking`.
 6. Ajoutez le domaine personnalisé et configurez le DNS.
-7. Mettez `NEXT_PUBLIC_SITE_URL` sur l’URL finale puis redéployez.
+7. Le domaine canonique par défaut est `https://www.phaneroorenovation.com`. Si `NEXT_PUBLIC_SITE_URL` est absent ou pointe encore vers un autre domaine de marque, le code utilise ce défaut.
 
 ### CSP stricte et nonce
 

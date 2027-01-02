@@ -50,6 +50,7 @@ export function localBusinessJsonLd(locale: Locale) {
     url: absoluteUrl(`/${locale}`),
     telephone: siteConfig.contact.phoneHref,
     email: siteConfig.contact.email,
+    logo: absoluteUrl("/phaneroo-mark.svg"),
     image: absoluteUrl("/images/before-after/basement-bathroom-renovation-after-moncton-nb.webp"),
     description: locale === "fr"
       ? "Rénovation résidentielle, sous-sols complets, armoires de cuisine, salles de bain et gypse à Moncton, Dieppe, Riverview, au Nouveau-Brunswick et à Halifax, en Nouvelle-Écosse."
@@ -105,7 +106,7 @@ export function articleJsonLd({ title, description, path, date, locale }: { titl
     dateModified: date,
     inLanguage: locale === "fr" ? "fr-CA" : "en-CA",
     author: { "@type": "Organization", name: siteConfig.legalName },
-    publisher: { "@type": "Organization", name: siteConfig.legalName, url: siteConfig.url },
+    publisher: { "@type": "Organization", name: siteConfig.legalName, url: siteConfig.url, logo: absoluteUrl("/phaneroo-mark.svg") },
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
     image: absoluteUrl("/images/before-after/basement-bathroom-renovation-after-moncton-nb.webp"),
   };

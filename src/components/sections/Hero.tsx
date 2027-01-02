@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Locale } from "@/types/content";
-import { getMessages } from "@/messages";
+import { getMessages, localizedPath } from "@/messages";
 import { EstimateButton, ButtonLink } from "@/components/ui";
 
 const HERO_IMAGE = "/images/before-after/basement-bathroom-renovation-after-moncton-nb.webp";
@@ -35,7 +35,7 @@ export function Hero({ locale }: { locale: Locale }) {
           <div className="hero-line-enter mt-4 h-px max-w-xl bg-gradient-to-r from-copper to-transparent" />
           <div className="hero-enter hero-enter-delay-3 mt-5 flex flex-wrap gap-3">
             <EstimateButton locale={locale} label={m.hero.primary} />
-            <ButtonLink href="#gallery" variant="ghost">{m.hero.secondary}</ButtonLink>
+            <ButtonLink href={localizedPath(locale, "/portfolio")} variant="ghost">{m.hero.secondary}</ButtonLink>
           </div>
           <p className="hero-enter hero-enter-delay-2 mt-5 max-w-xl text-base leading-7 text-white/80 sm:text-lg">{m.hero.body}</p>
           <p className="mt-5 hidden items-center gap-3 border-t border-white/10 pt-4 text-xs text-white/75 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-copper" />{m.hero.proof}</p>

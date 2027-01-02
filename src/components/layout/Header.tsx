@@ -30,7 +30,7 @@ export function Header({ locale, overlay }: { locale: Locale; overlay?: boolean 
   const useOverlay = overlay ?? isHome;
   const inverse = useOverlay && !scrolled && !open;
   const solid = !useOverlay || scrolled || open;
-  const nav = [{ href: "/services", label: m.nav.services }, { href: "/locations", label: m.nav.locations }, { href: "/blog", label: m.nav.blog }, { href: "/contractors", label: m.nav.contractors }, { href: "/guides", label: m.nav.guides }];
+  const nav = [{ href: "/services", label: m.nav.services }, { href: "/portfolio", label: m.nav.portfolio }, { href: "/locations", label: m.nav.locations }, { href: "/blog", label: m.nav.blog }, { href: "/contractors", label: m.nav.contractors }, { href: "/guides", label: m.nav.guides }];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

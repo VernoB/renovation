@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { Locale, ProjectPhoto as ProjectPhotoType } from "@/types/content";
 
-export function FeaturedProjectPhoto({ photo, locale, sizes = "(max-width: 768px) 100vw, 50vw", priority = false }: { photo: ProjectPhotoType; locale: Locale; sizes?: string; priority?: boolean }) {
+export function FeaturedProjectPhoto({ photo, locale, sizes = "(max-width: 768px) 100vw, 50vw", priority = false, className = "" }: { photo: ProjectPhotoType; locale: Locale; sizes?: string; priority?: boolean; className?: string }) {
   const portrait = photo.height > photo.width;
-  return <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+  return <figure className={`overflow-hidden rounded-2xl border border-ink/10 bg-white ${className}`}>
     <div className="relative overflow-hidden bg-ink" style={{ aspectRatio: portrait ? "3 / 4" : "16 / 9" }}>
       <Image
         src={photo.src}

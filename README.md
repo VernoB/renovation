@@ -27,6 +27,7 @@ npm audit
 - Services and localized service content: `src/config/services.ts`
 - Cities and local context: `src/config/locations.ts`
 - Before/after gallery: `src/config/projects.ts`
+- Portfolio page: `/en/portfolio` and `/fr/portfolio`
 - Guides: `src/config/guides.ts`
 - Markdown blog: `content/blog/en/*.md` and `content/blog/fr/*.md`
 - UI translations: `src/messages/en.ts` and `src/messages/fr.ts`
